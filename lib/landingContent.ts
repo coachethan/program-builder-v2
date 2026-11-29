@@ -10,12 +10,9 @@ export const LINKS = {
   typeform: "", // Typeform form ID (the short code in the form link)
 };
 
-// Which money-back guarantee style to show in chapter 1: 1 = one-liner, 2 = dropdown.
-// To preview the other one, add ?g=2 (or ?g=1) to the end of the page address.
-export const GUARANTEE_VERSION: 1 | 2 = 1;
-
 export const RESULT_CLIENTS = 5; // before/after pairs (5 clients = 10 photos)
 export const MESSAGE_COUNT = 10; // client message screenshots
+export const SIDE_PHOTOS = 4; // photos in the chapter 6 stacked deck (images/side/side-01.jpg ...)
 
 export const NAV: [string, string][] = [
   ["Home", "ch1"],
@@ -25,24 +22,32 @@ export const NAV: [string, string][] = [
 ];
 
 export const FEATURES = [
-  { i: "phone", t: "Direct access to Ethan", d: "Your very own personal coach in your back pocket (that doesn’t take days to respond). Text Ethan directly anytime about the gym, meals, tweaks or anything you need coach for. You will never navigate your journey alone." },
-  { i: "trend", t: "Custom training programs", d: "Periodized training splits tailored to your goals, calibrated as required, programmed weekly by Ethan. Track every metric - lifts, nutrition, activity, sleep - all in one place." },
-  { i: "video", t: "Form checks", d: "Send in your lift videos for review - Ethan will break down your technique, identify weaknesses, and provide detailed cues to ensure your lifts will only improve." },
-  { i: "clip", t: "Weekly check-ins", d: "Weekly feedback and program adjustments based on your progress, adherence, and lifestyle as assessed by Ethan. Check-ins help ensure both coach and client are on the same page." },
-  { i: "fork", t: "Nutrition guidance", d: "Flexible dieting strategies that support your goals and fit your lifestyle. No rigid meal plans or crash diets - just a structured approach, for long-term sustainable habits." },
-  { i: "shield", t: "Real accountability", d: "Missed sessions, lazy tracking, losing motivation, dieting struggles will not fly unnoticed. Ethan will be there every step of the way to help you work through whatever is getting in the way, including calling you out on your BS - because that’s where real coaching happens." },
+  { i: "phone", t: "Direct access to Ethan", l: "Your very own personal coach in your back pocket (that doesn’t take days to respond).", d: "Text Ethan directly anytime about the gym, meals, tweaks or anything you need coach for. You will never navigate your journey alone." },
+  { i: "trend", t: "Custom training programs", l: "Periodized training splits tailored to your goals, calibrated as required, programmed weekly by Ethan.", d: "Track every metric - lifts, nutrition, activity, sleep - all in one place." },
+  { i: "video", t: "Form checks", l: "Send in your lift videos for review.", d: "Ethan will break down your technique, identify weaknesses, and provide detailed cues to ensure your lifts will only improve." },
+  { i: "cliplist", t: "Weekly check-ins", l: "Weekly feedback and program adjustments based on your progress, adherence, and lifestyle.", d: "Check-ins help ensure both coach and client are on the same page." },
+  { i: "fork", t: "Nutrition guidance", l: "Flexible dieting strategies that support your goals and fit your lifestyle.", d: "No rigid meal plans or crash diets - just a structured approach for long-term, sustainable habits." },
+  { i: "shield", t: "Real accountability", l: "Missed sessions, lazy tracking, losing motivation and dieting struggles will not fly unnoticed.", d: "Ethan will be there every step of the way to help you work through whatever is getting in the way, including calling you out on your BS - because that’s where real coaching happens." },
 ];
 
 export const STEPS = [
-  { i: "check", t: "Apply", d: "Apply for your desired service & let’s get to work" },
-  { i: "dumbbell", t: "Get your program", d: "Receive a fully customized program sheet designed specifically for your goals and lifestyle (including filmed walkthrough)" },
-  { i: "trend", t: "The work", d: "The transformation begins. Execute the plan with ongoing support, weekly check-ins, and continuous adjustments while Ethan oversees everything - all to keep you progressing." },
+  { i: "check", t: "Apply", l: "Take your first step into your transformation.", d: "Apply for your desired service & let’s get to work" },
+  { i: "dumbbell", t: "Get your program", l: "Receive a fully customized program sheet designed specifically for your goals and lifestyle", d: "(includes video walkthrough)" },
+  { i: "trend", t: "The work", l: "The transformation begins.", d: "Execute the plan with ongoing support, form checks, and weekly check-ins. Ethan oversees everything and makes continuous adjustments as required - all to keep you progressing." },
+];
+
+export const INCLUDED = [
+  "All-access premium 1:1 coaching",
+  "24/7 direct communication",
+  "Custom program, form checks, weekly check-ins",
+  "Structured progression with on-going adjustments",
+  "Sustainable habits, life-long results",
 ];
 
 export const PROGRAM_STEPS = [
-  ["Book", "Make one-time payment to book a zoom call"],
-  ["Discuss", "We discuss your goals, training history, lifestyle"],
-  ["Your program", "Receive a fully customized training program you can repeat indefinitely to see remarkable progress (in 2-3 days)"],
+  ["Book", "Make one-time payment to book a zoom call", ""],
+  ["Discuss", "We discuss your goals, struggles, training history, lifestyle 1-on-1.", "This is your time to pick my brain about anything training-related."],
+  ["Your program", "Receive a fully customized training program (in 2-3 days)", "You can repeat the template indefinitely to see remarkable progress."],
 ];
 
 export const SIDE_EFFECTS = [
@@ -56,28 +61,28 @@ export const FAQ: { q: string; a: string[] }[] = [
   { q: "How does the 60-day guarantee work?", a: [
     "Follow & execute the plan for 60 days. If you don’t progress a lift or lose weight, you get 100% of your money back, no questions asked.",
     "“Following the plan” means:",
-    "- Showing up for your training (with min 3 form checks per session)",
+    "- Showing up for your training (with min. 3 form checks per session)",
     "- Never missing your training logs or weekly check-ins",
     "- Adhering to your nutrition protocol",
     "If you put in the work but don’t see results, I don’t deserve your money.",
     "*The guarantee applies to 1:1 Coaching (online/in-person) with a minimum 8-week commitment period."] },
   { q: "Who is this for?", a: [
-    "**Everyone.**",
-    "From the skinny-fat 9 to 5-er, to the parent who let themselves go, to the competitive bodybuilder, everyone will benefit from having a second pair of eyes overseeing their training.",
-    "Regardless of experience levels, EGOHLIFT personal coaching will be tailored for your best experience."] },
+    "From the skinny-fat 9 to 5 working adult, to the parent who let themselves go, to the competitive bodybuilder, or the complete newbie who has never stepped foot in a gym. Everyone will benefit from a second pair of eyes overseeing their training (I also have my own coach).",
+    "Regardless of experience levels, EGOHLIFT coaching will be tailored for your personal best experience."] },
   { q: "Why can’t I just do this myself?", a: [
-    "You certainly can, heck I encourage you do (and you even have a free program builder now, sweet). But, if you’ve been spinning your wheels, training for >1yr and your physique still doesn’t match the time and effort you’ve put in.. unfortunately a generic program template can only help so much. Because you’ll soon realize.. effort is not your problem. Guesswork is.",
-    "As I said in the video, the information is out there if you care to figure things out for yourself, same way I educated myself, there are no secret hacks. The end destination is the same, I just help clients arrive faster than they would themselves.. while some never leave.",
-    "Crawl, walk, or drive, you decide."] },
+    "You certainly can, heck I encourage you do (and you even have a free program builder now, sweet!)",
+    "But, if you’ve been spinning your wheels, training for >1yr and your physique still doesn’t match the time and effort you’ve put in.. unfortunately a one-size-fits-all program template can only help so much. Because you’ll soon realize.. effort is not your problem. Guesswork is.",
+    "As I said in the video, the information is out there if you care to figure things out for yourself - same way I educated myself, there are no secret hacks. The journey’s the same, I just help clients get on track and on their way faster than they would themselves.. when most people are either lost or stuck in the middle of the road.",
+    "Crawl, walk, or drive - you decide."] },
   { q: "How many times per week will I need to train to see results?", a: [
-    "This will be discussed further as your program will be tailored to fit your schedule, but you can expect 3-4 training days per week for 45-60mins a time, which will be plenty for most to maximize results. Some of the transformations you see above were from 2 training days a week (yes twice per week, it’s not a typo).",
+    "This will be discussed further as your program will be tailored to fit your schedule, but you can expect 3-4 training days per week for 45-60mins a time, which will be plenty for most to maximize results. Some of the transformations you see above were from 2 training days a week (yes **twice** per week, not a typo).",
     "Whatever your schedule/preference, we will design one that works for you."] },
   { q: "What happens after I sign-on for 1:1 coaching?", a: [
     "- **Onboarding (ready)** - Fill out and submit the onboarding form to receive your program (within 48hrs) and a comprehensive video walkthrough on how to navigate your custom sheets.",
-    "- **Plan (aim)** - We set your goals, identify potential constraints, establish structure.",
-    "- **Execute (fire)** - We put the plan into action, track, adjust, progress. No time wasted, no brakes, we charge towards your goals, as a team."] },
+    "- **Plan (aim)** - We set your goals, identify potential constraints, establish structure, and draw up the game plan.",
+    "- **Execute (fire)** - We put the plan into action, track, adjust, progress. No time wasted, no brakes - we charge straight towards your goals and get you results, as a team."] },
   { q: "Why EGOHLIFT COACHING?", a: [
-    "- **I’m in your pocket, 24/7.** Not a PDF file, not a ched gipeeti 4x12 program, not a “How’re things” once every week. You get a personal coach. One who communicates, provides consistent feedback, and focuses on the few variables that actually move the needle.",
-    "- **I will be the bad guy.** I will call out your BS, I will challenge your mentality, I will initiate difficult conversations. If that is what is needed for you to take ownership of your physique, I will happily play the villain in your zero to hero story.",
-    "- **I’m as invested as you are.** My goal is to impart all I know into a few key principles so you’re not just taking orders blindly. You learn the why behind each cue, adjustment, decision, and keep the habits we’ve built so you can continue making progress for life, with or without me. There will be no spoon-feeding here just to keep you around.. you learn how to fish and I pass you the rod."] },
+    "- **I’m in your pocket, 24/7.** Not a PDF file, not a Ched Gipeeti 4x12 program, not a “How’re things” once every week. You get a personal coach. One who communicates, provides consistent feedback, and focuses on the few variables that actually move the needle.",
+    "- **I will be the bad guy.** I will call out your BS, I will challenge your mentality, I will initiate difficult conversations if necessary. If that is what it takes for you to gain ownership over your fitness, I will happily play the role of the villain in your zero to hero story.",
+    "- **I’m as invested as you are.** My goal is to impart all I know into a few key principles so you’re not just taking orders blindly. You learn the why behind each cue, adjustment, decision - and keep the habits we’ve built so you can continue making progress for life, with or without me. There will be no spoon-feeding here just to keep you around.. you’ll learn how to fish, and I pass you the rod."] },
 ];

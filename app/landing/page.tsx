@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, MouseEvent } from "react";
 import "./landing.css";
-import { LINKS, GUARANTEE_VERSION, RESULT_CLIENTS, MESSAGE_COUNT, NAV, FEATURES, STEPS, PROGRAM_STEPS, SIDE_EFFECTS, FAQ } from "../../lib/landingContent";
+import { LINKS, RESULT_CLIENTS, MESSAGE_COUNT, SIDE_PHOTOS, NAV, FEATURES, STEPS, INCLUDED, PROGRAM_STEPS, SIDE_EFFECTS, FAQ } from "../../lib/landingContent";
 
 const ICONS: Record<string, string[]> = {
   phone: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"],
@@ -14,6 +14,10 @@ const ICONS: Record<string, string[]> = {
   dumbbell: ["m6.5 6.5 11 11", "m21 21-1-1", "m3 3 1 1", "m18 22 4-4", "m2 6 4-4", "m3 10 7-7", "m14 21 7-7"],
   insta: ["M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z", "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z", "M17.5 6.5h.01"],
   arrow: ["M5 12h14", "M12 5l7 7-7 7"],
+  cliplist: ["M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2", "M9 3h6v4H9z", "M9 12h6", "M9 16h6"],
+  down: ["M12 5v14", "M19 12l-7 7-7-7"],
+  plus: ["M12 5v14", "M5 12h14"],
+  minus: ["M5 12h14"],
   left: ["M15 18l-6-6 6-6"],
   right: ["M9 18l6-6-6-6"],
   menu: ["M3 6h18", "M3 12h18", "M3 18h18"],
@@ -27,7 +31,7 @@ const I = ({ n, s = 22 }: { n: string; s?: number }) => (
 const Rich = ({ t }: { t: string }) => <>{t.split("**").map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x))}</>;
 const p2 = (n: number) => String(n).padStart(2, "0");
 const Ph = ({ src, label }: { src: string; label: string }) => (
-  <div className="ph"><span>{label}</span><img src={src} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} /></div>
+  <div className="ph"><span>{label}</span><img src={src} alt="" loading="lazy" draggable={false} onError={(e) => (e.currentTarget.style.display = "none")} /></div>
 );
 
 function Results() {
@@ -38,10 +42,21 @@ function Results() {
     return k.length > 1 ? (k[1] as HTMLElement).offsetLeft - (k[0] as HTMLElement).offsetLeft : 1;
   };
   const by = (d: number) => ref.current!.scrollBy({ left: d * step(), behavior: "smooth" });
+  const drag = useRef({ x: 0, s: 0, on: false });
+  const release = () => {
+    if (!drag.current.on) return;
+    drag.current.on = false;
+    ref.current!.classList.remove("drg");
+    ref.current!.scrollTo({ left: Math.round(ref.current!.scrollLeft / step()) * step(), behavior: "smooth" });
+  };
   return (
     <div className="car">
       <button className="ar l" aria-label="Previous" onClick={() => by(-1)}><I n="left" /></button>
-      <div className="trk" ref={ref} onScroll={() => setA(Math.min(RESULT_CLIENTS - 1, Math.round(ref.current!.scrollLeft / step())))}>
+      <div className="trk" ref={ref}
+        onMouseDown={(e) => { drag.current = { x: e.clientX, s: ref.current!.scrollLeft, on: true }; }}
+        onMouseMove={(e) => { if (drag.current.on) { ref.current!.classList.add("drg"); ref.current!.scrollLeft = drag.current.s - (e.clientX - drag.current.x); } }}
+        onMouseUp={release} onMouseLeave={release}
+        onScroll={() => setA(Math.min(RESULT_CLIENTS - 1, Math.round(ref.current!.scrollLeft / step())))}>
         {Array.from({ length: RESULT_CLIENTS }, (_, i) => (
           <div className="cd" key={i}>
             <b>Client {i + 1}</b>
@@ -102,10 +117,44 @@ function Messages() {
         Array.from({ length: MESSAGE_COUNT }, (_, i) => (
           <div className="mi" key={`${r}-${i}`}>
             <span>Message</span>
-            <img src={`/images/messages/message-${p2(i + 1)}.jpg`} alt="" draggable={false} onError={(e) => (e.currentTarget.style.display = "none")} />
+            <img src={`/images/messages/message-${p2(i + 1)}.jpg`} alt="" draggable={false}
+              ref={(el) => { if (el && el.complete && el.naturalWidth) (el.previousElementSibling as HTMLElement).style.display = "none"; }}
+              onLoad={(e) => ((e.currentTarget.previousElementSibling as HTMLElement).style.display = "none")}
+              onError={(e) => (e.currentTarget.style.display = "none")} />
           </div>
         ))
       )}
+    </div>
+  );
+}
+
+function Deck() {
+  const n = SIDE_PHOTOS;
+  const [i, setI] = useState(0);
+  const [dx, setDx] = useState(0);
+  const start = useRef<number | null>(null);
+  const end = () => {
+    if (start.current === null) return;
+    start.current = null;
+    if (dx < -50) setI((i + 1) % n);
+    else if (dx > 50) setI((i - 1 + n) % n);
+    setDx(0);
+  };
+  return (
+    <div className="dw">
+      <div className="deck"
+        onPointerDown={(e) => { start.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerMove={(e) => { if (start.current !== null) setDx(e.clientX - start.current); }}
+        onPointerUp={end} onPointerCancel={end}>
+        {Array.from({ length: n }, (_, k) => {
+          const o = (k - i + n) % n;
+          const style = o === 0
+            ? { transform: `translateX(${dx}px) rotate(${dx / 18}deg)`, transition: dx === 0 ? "transform .25s" : "none" }
+            : { transform: `translate(${o * 9}px,${o * 9}px) scale(${1 - o * 0.05}) rotate(${o % 2 ? 3 : -3}deg)`, opacity: o > 2 ? 0 : 1 };
+          return <div className="dc" key={k} style={{ ...style, zIndex: n - o }}><Ph src={`/images/side/side-${p2(k + 1)}.jpg`} label="photo" /></div>;
+        })}
+      </div>
+      <div className="dots">{Array.from({ length: n }, (_, k) => <i key={k} className={k === i ? "on" : ""} onClick={() => setI(k)} />)}</div>
     </div>
   );
 }
@@ -126,13 +175,10 @@ function Body({ a }: { a: string[] }) {
 }
 
 export default function Landing() {
-  const [ver, setVer] = useState<1 | 2>(GUARANTEE_VERSION);
   const [menu, setMenu] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
-    const g = new URLSearchParams(window.location.search).get("g");
-    if (g === "1" || g === "2") setVer(Number(g) as 1 | 2);
     if (LINKS.typeform) {
       const s = document.createElement("script");
       s.src = "https://embed.typeform.com/next/embed.js";
@@ -152,7 +198,7 @@ export default function Landing() {
     <div className="lp">
       <header className="hd">
         <div className="hd-in">
-          <a href="#ch1" className="brand">EGOHLIFT COACHING</a>
+          <a href="#ch1" className="brand"><i className="dot" />EGOHLIFT COACHING</a>
           <nav className="nav">{NAV.map(([l, id]) => <a key={id} href={"#" + id}>{l}</a>)}</nav>
           <a href="#ch5" className="btn b1 sm">Apply now</a>
           <button className="burger" aria-label="Menu" onClick={() => setMenu(!menu)}><I n={menu ? "x" : "menu"} /></button>
@@ -167,8 +213,12 @@ export default function Landing() {
       {/* CHAPTER 1: HERO */}
       <section id="ch1" className="hero"><div className="in">
         <h1>Build and live<br />the <span className="g">best version of you</span></h1>
-        <p className="cap">Personal coaching built around your goals and lifestyle - with the tools to keep making progress for life.</p>
-        {ver === 1 && <a href="#faq-1" onClick={faq} className="g1"><I n="shield" s={16} /> 60-DAY MONEY-BACK GUARANTEE</a>}
+        <p className="cap">Personal coaching built around your goals and lifestyle - equipping you with<br className="dbr" /> the tools to keep making progress for life</p>
+        <details className="g1">
+          <summary><I n="shield" s={16} /> 60-DAY MONEY-BACK GUARANTEE <span className="chev">⌄</span></summary>
+          <p>Progress in 60 days, or 100% of your money back</p>
+          <a href="#faq-1" onClick={faq} className="gl">Learn more</a>
+        </details>
         <div className="video">
           {LINKS.video
             ? <iframe src={LINKS.video} title="Intro video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />
@@ -179,20 +229,13 @@ export default function Landing() {
           <a className="btn b2" href="#ch3">Learn more</a>
         </div>
         <div className="btns" style={{ marginTop: 12 }}>
-          <a className="btn b3" href={LINKS.builder}><span className="g">FREE</span>&nbsp;program builder</a>
+          <a className="btn b3" href={LINKS.builder}><span className="g">FREE</span> program builder</a>
         </div>
-        <p className="stat">100% personalized | 12 weeks to see remarkable results</p>
-        {ver === 2 && (
-          <details className="g2">
-            <summary>
-              <span className="sh"><I n="shield" s={24} /></span>
-              <span className="gt"><b>THE 60-DAY MONEY-BACK GUARANTEE</b><small>Tap to see how it works</small></span>
-              <span className="chev">⌄</span>
-            </summary>
-            <p>Follow the plan for 60 days. If you don’t progress a lift or lose weight, you get 100% of your money back.</p>
-            <a href="#faq-1" onClick={faq} className="gl">See the full terms →</a>
-          </details>
-        )}
+        <div className="stats">
+          <div><b>100%</b><span>personalized</span></div><i className="sep" />
+          <div><b>8 weeks</b><span>to see remarkable results</span></div>
+        </div>
+        <a href="#ch2" className="down" aria-label="Scroll down"><I n="down" /></a>
       </div></section>
 
       {/* CHAPTER 2: PROOF IN RESULTS */}
@@ -208,16 +251,15 @@ export default function Landing() {
       <section id="ch3"><div className="in">
         <p className="tag">WHAT YOU GET</p>
         <h2>Everything you need to transform</h2>
-        <p className="sub">Training you look forward to. Meals you enjoy. Structure that fits your life, your schedule. Life-long habits, long term results.</p>
+        <p className="sub">Training you look forward to. Meals you enjoy. Structure that fits your life, your schedule.<br className="dbr" /> Life-long habits, long term results.</p>
         <div className="grid g3">
           {FEATURES.map((f) => (
             <div className="cx" key={f.t}>
               <div className="ic"><I n={f.i} /></div>
-              <h3>{f.t}</h3><p>{f.d}</p>
+              <h3>{f.t}</h3><p className="ld">{f.l}</p><p>{f.d}</p>
             </div>
           ))}
         </div>
-        <a className="btn b1 mt" href="#ch5">Apply now</a>
       </div></section>
 
       {/* CHAPTER 4: HOW IT WORKS */}
@@ -229,7 +271,7 @@ export default function Landing() {
             <div className="cx" key={s.t}>
               <div className="ic"><I n={s.i} /><span className="bd">{i + 1}</span></div>
               <div className="bn">{p2(i + 1)}</div>
-              <h3>{s.t}</h3><p>{s.d}</p>
+              <h3>{s.t}</h3><p className="ld">{s.l}</p><p>{s.d}</p>
             </div>
           ))}
         </div>
@@ -246,14 +288,18 @@ export default function Landing() {
             <div className="price">$75 <small>(SGD)</small> <span>per week</span></div>
             <p className="mut">8-week minimum</p>
             <a href="#faq-1" onClick={faq} className="gl">60-day money-back guarantee</a>
+            <details className="inc" open>
+              <summary>WHAT’S INCLUDED <span className="chev">⌄</span></summary>
+              <ul>{INCLUDED.map((x) => <li key={x}>{x}</li>)}</ul>
+            </details>
             <a className="btn b1" href={LINKS.stripe || "#ch5"}>Start coaching</a>
           </div>
           <div className="svc">
             <h3>Custom Program Template</h3>
             <div className="price">$100 <small>(SGD)</small> <span>one-time</span></div>
             <ol className="pst">
-              {PROGRAM_STEPS.map(([t, d], i) => (
-                <li key={t}><span className="num">{i + 1}</span><span><b>{t}</b><br /><small>{d}</small></span></li>
+              {PROGRAM_STEPS.map(([t, l, d], i) => (
+                <li key={t}><span className="num">{i + 1}</span><span><b>{t}</b><br /><small>{l}{d && <><br />{d}</>}</small></span></li>
               ))}
             </ol>
             <a className="btn b1" href={LINKS.program || "#ch5"}>Book consultation</a>
@@ -272,17 +318,17 @@ export default function Landing() {
       {/* CHAPTER 6: DISCLAIMER + FAQ */}
       <section id="ch6"><div className="in">
         <p className="tag">DISCLAIMER</p>
-        <h2>Side-effects of<br />EGOHLIFT COACHING<br />may include</h2>
+        <h2>Side-effects of<br className="mbr" /> EGOHLIFT COACHING<br />may include</h2>
         <div className="dis">
-          <Ph src="/images/coach/coach-1.jpg" label="photo" />
-          <ol>{SIDE_EFFECTS.map((s) => <li key={s}>{s}</li>)}</ol>
+          <Deck />
+          <ul>{SIDE_EFFECTS.map((s) => <li key={s}>{s}</li>)}</ul>
         </div>
         <h2 className="mt2">You’ve got questions?<br />I’ve got answers</h2>
         <div className="fq">
           {FAQ.map((f, i) => (
             <div className={"fi" + (open === i ? " on" : "")} id={"faq-" + (i + 1)} key={f.q}>
               <button className="fh" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
-                <span>{f.q}</span><span className="pm">{open === i ? "−" : "+"}</span>
+                <span>{f.q}</span><span className="pm"><I n={open === i ? "minus" : "plus"} s={16} /></span>
               </button>
               {open === i && <Body a={f.a} />}
             </div>
