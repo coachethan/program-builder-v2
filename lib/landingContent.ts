@@ -8,7 +8,7 @@ export const LINKS = {
   video: "", // YouTube embed link, e.g. https://www.youtube.com/embed/XXXXXXXXXXX
   stripe: "", // Stripe payment link for 1:1 coaching
   program: "", // Stripe payment link for the $100 Custom Program Template
-  tally: "", // Tally form ID (the short code at the end of your Tally form link, e.g. wA1b2C)
+  tally: "vXY1bv", // Tally form ID (the short code at the end of your Tally form link, e.g. wA1b2C)
 };
 
 export const RESULT_CLIENTS = 5; // before/after pairs (5 clients = 10 photos)

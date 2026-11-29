@@ -320,7 +320,7 @@ export default function Landing() {
           <h3>Prefer in-person coaching or got more questions?</h3>
           <h2>Let’s talk</h2>
           {LINKS.tally
-            ? <iframe data-tally-src={`https://tally.so/embed/${LINKS.tally}?hideTitle=1&transparentBackground=1&dynamicHeight=1`} loading="lazy" width="100%" height="420" title="EGOHLIFT COACHING Enquiry Form" style={{ border: 0 }} />
+            ? <div className="tfw"><iframe data-tally-src={`https://tally.so/embed/${LINKS.tally}?transparentBackground=1&dynamicHeight=1`} loading="lazy" width="100%" height="560" title="EGOHLIFT COACHING Enquiry Form" style={{ border: 0, display: "block" }} /></div>
             : <div className="tf">Application form goes here</div>}
         </div>
       </div></section>
