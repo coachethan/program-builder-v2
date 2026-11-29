@@ -180,10 +180,20 @@ export default function Landing() {
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
-    if (LINKS.typeform) {
-      const s = document.createElement("script");
-      s.src = "https://embed.typeform.com/next/embed.js";
-      document.body.appendChild(s);
+    if (LINKS.tally) {
+      // Tally's standard embed loader
+      const w = "https://tally.so/widgets/embed.js";
+      const load = () => {
+        const T = (window as unknown as { Tally?: { loadEmbeds: () => void } }).Tally;
+        if (T) T.loadEmbeds();
+        else document.querySelectorAll<HTMLIFrameElement>("iframe[data-tally-src]:not([src])").forEach((f) => { f.src = f.dataset.tallySrc || ""; });
+      };
+      if ((window as unknown as { Tally?: unknown }).Tally) load();
+      else if (!document.querySelector(`script[src="${w}"]`)) {
+        const sc = document.createElement("script");
+        sc.src = w; sc.onload = load; sc.onerror = load;
+        document.body.appendChild(sc);
+      } else load();
     }
   }, []);
 
@@ -309,10 +319,9 @@ export default function Landing() {
         <div className="ap">
           <h3>Prefer in-person coaching or got more questions?</h3>
           <h2>Let’s talk</h2>
-          <p className="sub">Fill out the form below and I’ll reach out soon.</p>
-          {LINKS.typeform
-            ? <div data-tf-live={LINKS.typeform} />
-            : <div className="tf">Typeform application goes here</div>}
+          {LINKS.tally
+            ? <iframe data-tally-src={`https://tally.so/embed/${LINKS.tally}?hideTitle=1&transparentBackground=1&dynamicHeight=1`} loading="lazy" width="100%" height="420" title="EGOHLIFT COACHING Enquiry Form" style={{ border: 0 }} />
+            : <div className="tf">Application form goes here</div>}
         </div>
       </div></section>
 
