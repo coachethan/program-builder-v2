@@ -175,3 +175,16 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .lp .mt2{margin-top:56px}
 .mbr{display:inline}
 @media(min-width:900px){.mbr{display:none}#ch3 .sub{max-width:860px}}
+
+/* round 3 */
+.cx h3{font-weight:800}
+.lp .b2{background:rgba(255,255,255,.08);border:1px solid rgba(52,211,153,.55);box-shadow:none}
+.lp .b2:hover{background:rgba(255,255,255,.14)}
+.lp .gl{display:inline-flex;align-items:center;gap:6px}
+.inc .ih{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.1em;color:var(--g)}
+.pst{grid-auto-rows:1fr;gap:0}
+.pst li{position:relative;padding-bottom:18px}
+.pst li:not(:last-child)::before{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--gb);opacity:.55}
+.pst li:last-child{padding-bottom:0}
+.soc{display:flex;gap:12px;justify-content:center;margin-bottom:6px}
+.soc .ig{margin-bottom:0}

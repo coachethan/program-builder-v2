@@ -28,6 +28,7 @@ const I = ({ n, s = 22 }: { n: string; s?: number }) => (
     {ICONS[n].map((d) => <path key={d} d={d} />)}
   </svg>
 );
+const TT = "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z";
 const Rich = ({ t }: { t: string }) => <>{t.split("**").map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x))}</>;
 const p2 = (n: number) => String(n).padStart(2, "0");
 const Ph = ({ src, label }: { src: string; label: string }) => (
@@ -216,7 +217,7 @@ export default function Landing() {
         <p className="cap">Personal coaching built around your goals and lifestyle - equipping you with<br className="dbr" /> the tools to keep making progress for life</p>
         <details className="g1">
           <summary><I n="shield" s={16} /> 60-DAY MONEY-BACK GUARANTEE <span className="chev">⌄</span></summary>
-          <p>Progress in 60 days, or 100% of your money back</p>
+          <p>Progress in 60 days, or it’s 100% of your money back.</p>
           <a href="#faq-1" onClick={faq} className="gl">Learn more</a>
         </details>
         <div className="video">
@@ -229,7 +230,7 @@ export default function Landing() {
           <a className="btn b2" href="#ch3">Learn more</a>
         </div>
         <div className="btns" style={{ marginTop: 12 }}>
-          <a className="btn b3" href={LINKS.builder}><span className="g">FREE</span> program builder</a>
+          <a className="btn b3" href={LINKS.builder}><span className="g">FREE</span> Program Builder</a>
         </div>
         <div className="stats">
           <div><b>100%</b><span>personalized</span></div><i className="sep" />
@@ -256,7 +257,7 @@ export default function Landing() {
           {FEATURES.map((f) => (
             <div className="cx" key={f.t}>
               <div className="ic"><I n={f.i} /></div>
-              <h3>{f.t}</h3><p className="ld">{f.l}</p><p>{f.d}</p>
+              <h3>{f.t}</h3><p>{f.d}</p>
             </div>
           ))}
         </div>
@@ -271,11 +272,11 @@ export default function Landing() {
             <div className="cx" key={s.t}>
               <div className="ic"><I n={s.i} /><span className="bd">{i + 1}</span></div>
               <div className="bn">{p2(i + 1)}</div>
-              <h3>{s.t}</h3><p className="ld">{s.l}</p><p>{s.d}</p>
+              <h3>{s.t}</h3><p>{s.l} {s.d}</p>
             </div>
           ))}
         </div>
-        <a className="btn b1 mt" href="#ch5">Step 1 - Apply now <I n="arrow" s={16} /></a>
+        <a className="btn b1 mt" href="#ch5">Step 1 - Apply now <I n="down" s={16} /></a>
       </div></section>
 
       {/* CHAPTER 5: READY TO TRANSFORM */}
@@ -287,11 +288,11 @@ export default function Landing() {
             <h3>1:1 Online Coaching</h3>
             <div className="price">$75 <small>(SGD)</small> <span>per week</span></div>
             <p className="mut">8-week minimum</p>
-            <a href="#faq-1" onClick={faq} className="gl">60-day money-back guarantee</a>
-            <details className="inc" open>
-              <summary>WHAT’S INCLUDED <span className="chev">⌄</span></summary>
+            <a href="#faq-1" onClick={faq} className="gl"><I n="shield" s={16} /> 60-day money-back guarantee</a>
+            <div className="inc">
+              <div className="ih">WHAT’S INCLUDED <I n="down" s={14} /></div>
               <ul>{INCLUDED.map((x) => <li key={x}>{x}</li>)}</ul>
-            </details>
+            </div>
             <a className="btn b1" href={LINKS.stripe || "#ch5"}>Start coaching</a>
           </div>
           <div className="svc">
@@ -299,7 +300,7 @@ export default function Landing() {
             <div className="price">$100 <small>(SGD)</small> <span>one-time</span></div>
             <ol className="pst">
               {PROGRAM_STEPS.map(([t, l, d], i) => (
-                <li key={t}><span className="num">{i + 1}</span><span><b>{t}</b><br /><small>{l}{d && <><br />{d}</>}</small></span></li>
+                <li key={t}><span className="num">{i + 1}</span><span><b>{t}</b><br /><small>{l}{d ? " " + d : ""}</small></span></li>
               ))}
             </ol>
             <a className="btn b1" href={LINKS.program || "#ch5"}>Book consultation</a>
@@ -337,12 +338,15 @@ export default function Landing() {
         <div className="close">
           <h2>Ready to transform<br />the <span className="g">EGOHLIFT</span> way?</h2>
           <p className="sub">Applications are now open.<br />Stop waiting to be ready. Just go for it. Now.</p>
-          <a className="btn b1" href="#ch5">I’m ready</a>
+          <a className="btn b1" href="#ch5">Let’s go</a>
         </div>
       </div></section>
 
       <footer className="ft">
-        <a className="ig" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><I n="insta" /></a>
+        <div className="soc">
+          <a className="ig" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><I n="insta" /></a>
+          <a className="ig" href={LINKS.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={TT} /></svg></a>
+        </div>
         <p><a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms">Terms of Service</a></p>
         <p>© 2026 EGOHLIFT. All rights reserved.</p>
       </footer>
