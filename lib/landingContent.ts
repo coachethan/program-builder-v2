@@ -48,7 +48,7 @@ export const INCLUDED = [
 export const PROGRAM_STEPS = [
   ["Book", "Make one-time payment to book a zoom call", ""],
   ["Discuss", "We discuss your goals, struggles, training history, lifestyle 1-on-1.", "This is your time to pick my brain about anything training-related."],
-  ["Your program (includes video demo guides)", "Receive a fully individualized training program (in 2-3 days).", "You can repeat the template indefinitely to see remarkable progress."],
+  ["Your program (includes video demos)", "Receive a fully individualized training program (in 2-3 days).", "You can repeat the template indefinitely to see remarkable progress."],
 ];
 
 export const SIDE_EFFECTS = [
@@ -73,15 +73,15 @@ export const FAQ: { q: string; a: string[] }[] = [
     "Regardless of experience levels, EGOHLIFT coaching will be tailored for your personal best experience."] },
   { q: "Why can’t I just do this myself?", a: [
     "You certainly can, heck I encourage you do (and you even have a free program builder now, sweet!)",
-    "But, if you’ve been spinning your wheels, training for >1yr and your physique still doesn’t match the time and effort you’ve put in.. unfortunately a one-size-fits-all program template can only help so much. Because you’ll soon realize.. effort is not your problem.. guesswork is.",
-    "As I said in the video, the information is out there if you care to figure things out for yourself - same way I educated myself, there are no secret hacks. The journey’s the same, I just help clients get on track and on their way faster than they would themselves.. when most people are either lost or stuck in the middle of the road. Crawl, walk, or drive - you decide."] },
+    "But, if you’ve been spinning your wheels, training for >1yr and your physique still doesn’t match the time and effort you’ve put in.. unfortunately a one-size-fits-all program template can only help so much. Because you’ll soon realize, effort is not your problem.. guesswork is.",
+    "As I said in the video, the information is out there if you care to figure things out for yourself - same way I educated myself, there are no secret hacks. The journey’s the same, I just help clients get on track and on their way faster than they would themselves.. while most people are either lost or stuck in the middle of the road. Crawl, walk, or drive - you decide."] },
   { q: "How many times per week will I need to train to see results?", a: [
     "This will be discussed further as your program will be tailored to fit your schedule, but you can expect 3-4 training days per week for 45-60mins a time, which will be plenty for most to maximize results. Some of the transformations you see above were from 2 training days a week (yes **twice** per week, not a typo)",
     "Whatever your schedule/preference, we will design one that works for you."] },
   { q: "What happens after I sign-on for 1:1 coaching?", a: [
     "- **Onboarding (ready)** - Fill out and submit the onboarding form to receive your program (within 48hrs) and a comprehensive video walkthrough on how to navigate your custom sheets.",
     "- **Plan (aim)** - We set your goals, identify potential constraints, establish structure, and draw up the game plan.",
-    "- **Execute (fire)** - We put the plan into action, track, adjust, progress. No time wasted, no brakes - we charge straight towards your goals and get you results, as a team."] },
+    "- **Execute (fire)** - We put the plan into action, track, adjust, progress. No wasted time - we charge straight towards your goals and get you results, as a team."] },
   { q: "Why EGOHLIFT COACHING?", a: [
     "- **I’m in your pocket, 24/7.** Not a PDF file, not a Ched Gipeeti 4x12 program, not a “how’re things” once every 2 weeks. You get a personal coach - one who communicates, provides consistent feedback, and focuses on the few variables that actually move the needle.",
     "- **I will be the bad guy.** I will call out your BS, I will challenge your mentality, I will initiate difficult conversations if necessary. If that is what it takes for you to gain ownership over your health & wellness, I will gladly play the role of the villain in your zero-to-hero story.",
