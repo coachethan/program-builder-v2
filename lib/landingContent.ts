@@ -7,7 +7,7 @@ export const LINKS = {
   tiktok: "https://www.tiktok.com/@coach_ethan_",
   video: "", // YouTube embed link, e.g. https://www.youtube.com/embed/XXXXXXXXXXX
   stripe: "", // Stripe payment link for 1:1 coaching
-  program: "", // Stripe payment link for the $100 Custom Program Template
+  program: "", // Stripe payment link for the $75 Custom Program Template
   tally: "vXY1bv", // Tally form ID (the short code at the end of your Tally form link, e.g. wA1b2C)
 };
 
@@ -46,13 +46,13 @@ export const INCLUDED = [
 ];
 
 export const PROGRAM_STEPS = [
-  ["Book", "Make one-time payment to book a zoom call", ""],
+  ["Book", "Make one-time payment to book consultation. Zoom conference details will be provided upon confirmation.", ""],
   ["Discuss", "We discuss your goals, struggles, training history, lifestyle 1-on-1.", "This is your time to pick my brain about anything training-related."],
   ["Your program (includes video demos)", "Receive a fully individualized training program (in 2-3 days).", "You can repeat the template indefinitely to see remarkable progress."],
 ];
 
 export const SIDE_EFFECTS = [
-  "Missing the stress of picking out clothes.. because everything fits effortlessly now",
+  "Missing the stress of picking out what clothes to wear.. because everything fits effortlessly now",
   "Having to pretend to ignore all the side-eyes, second glances, and head turns anytime your top is slightly fitted (or worse.. off)",
   "Never and I mean never.. being able to find a mirror you don’t like",
 ];

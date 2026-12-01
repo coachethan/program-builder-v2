@@ -209,7 +209,7 @@ export default function Landing() {
     <div className="lp">
       <header className="hd">
         <div className="hd-in">
-          <a href="#ch1" className="brand"><i className="dot" />EGOHLIFT COACHING</a>
+          <a href="#ch1" className="brand" aria-label="EGOHLIFT COACHING"><img className="logo" src="/images/egohlift-logo.svg" alt="EGOHLIFT COACHING" /></a>
           <nav className="nav">{NAV.map(([l, id]) => <a key={id} href={"#" + id}>{l}</a>)}</nav>
           <a href="#ch5" className="btn b1 sm">Apply now</a>
           <button className="burger" aria-label="Menu" onClick={() => setMenu(!menu)}><I n={menu ? "x" : "menu"} /></button>
@@ -296,7 +296,7 @@ export default function Landing() {
         <div className="two">
           <div className="svc">
             <h3>1:1 Online Coaching</h3>
-            <div className="price">$75 <small>(SGD)</small> <span>per week</span></div>
+            <div className="price">$100 <small>(SGD)</small> <span>per week</span></div>
             <p className="mut">8-week minimum</p>
             <a href="#faq-1" onClick={faq} className="gl"><I n="shield" s={16} /> 60-day money-back guarantee</a>
             <div className="inc">
@@ -307,7 +307,7 @@ export default function Landing() {
           </div>
           <div className="svc">
             <h3>Custom Program Template</h3>
-            <div className="price">$100 <small>(SGD)</small> <span>one-time</span></div>
+            <div className="price">$75 <small>(SGD)</small> <span>one-time</span></div>
             <ol className="pst">
               {PROGRAM_STEPS.map(([t, l, d], i) => (
                 <li key={t}><span className="num">{i + 1}</span><span><b>{t}</b><br /><small>{l}{d ? " " + d : ""}</small></span></li>
@@ -345,7 +345,7 @@ export default function Landing() {
           ))}
         </div>
         <div className="close">
-          <h2>Ready to transform<br />the <span className="g">EGOHLIFT</span> way?</h2>
+          <h2>Ready to transform<br />the <img className="inlogo" src="/images/egohlift-logo-header.svg" alt="EGOHLIFT" /> way?</h2>
           <p className="sub">Applications are now open.<br />Stop waiting to be ready. Just go for it. Now.</p>
           <a className="btn b1" href="#ch5">Let’s go</a>
         </div>

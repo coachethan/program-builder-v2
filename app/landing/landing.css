@@ -189,3 +189,15 @@ details[open]>summary .chev{transform:rotate(180deg)}
 
 /* round 5: Tally form card */
 .tfw{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 4px;overflow:hidden}
+
+/* logo in header */
+.brand{display:flex;align-items:center}
+.brand .logo{height:30px;width:auto;display:block}
+@media(min-width:480px){.brand .logo{height:34px}}
+@media(min-width:820px){.brand .logo{height:42px}}
+
+/* round 6: logo with COACHING in header, logo inside the closing heading */
+.brand .logo{height:38px}
+@media(min-width:480px){.brand .logo{height:42px}}
+@media(min-width:820px){.brand .logo{height:50px}}
+.lp .inlogo{display:inline-block;height:1.3em;width:auto;vertical-align:-.34em;margin:0 .05em}
