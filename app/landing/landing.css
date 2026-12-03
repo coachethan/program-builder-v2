@@ -201,3 +201,13 @@ details[open]>summary .chev{transform:rotate(180deg)}
 @media(min-width:480px){.brand .logo{height:42px}}
 @media(min-width:820px){.brand .logo{height:50px}}
 .lp .inlogo{display:inline-block;height:1.3em;width:auto;vertical-align:-.34em;margin:0 .05em}
+
+/* round 7: three pricing tiers side by side on a laptop */
+.tiers{display:grid;gap:16px;margin-top:28px}
+@media(min-width:1000px){.tiers{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:999px){.tiers .svc{max-width:480px;width:100%;margin:0 auto}}
+.tiers .svc .mut{margin-bottom:6px}
+.tm{margin-top:14px}
+.ap.solo{margin-top:28px}
+.tiers .svc .sub2{margin:6px 0 16px;line-height:1.5}
+.tiers .svc .gl{margin:6px 0 16px}
