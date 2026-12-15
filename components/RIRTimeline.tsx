@@ -1,13 +1,12 @@
 import { getRIR } from "@/lib/programGenerator";
 
-// Weeks are a genuine, real-world sequence (an 8-week progression), so numbered markers
-// are earned here — this isn't a decorative 1/2/3 list.
 export default function RIRTimeline() {
   const weeks = Array.from({ length: 8 }, (_, i) => i + 1);
 
   return (
     <div className="border border-border-soft rounded-card p-4 bg-panel">
-      <p className="text-xs text-muted uppercase tracking-wider mb-3">RIR progression &mdash; 8 weeks</p>
+      <p className="text-xs text-muted uppercase tracking-wider">RIR progression &mdash; 8 weeks</p>
+      <p className="text-xs text-muted mb-3">(reps in reserve)</p>
       <div className="flex justify-between">
         {weeks.map((w) => {
           const rir = getRIR(w);
@@ -33,4 +32,3 @@ export default function RIRTimeline() {
     </div>
   );
 }
-

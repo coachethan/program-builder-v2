@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { Program, ProgramExercise } from "@/lib/programGenerator";
+import SheetSample, { SHEET_WIDTH } from "@/components/SheetSample";
+import FitSheet from "@/components/FitSheet";
 
 interface ReviewExportProps {
   program: Program;
@@ -46,15 +48,110 @@ function needsFreshSignIn(httpStatus: number, message: string): boolean {
 }
 
 function priorityLabel(priorities: string[]): string {
-  if (priorities.length === 0) return "None";
-  return priorities.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(" + ");
+  if (priorities.length === 0) return "Balanced";
+  return priorities.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(" / ");
 }
+
+// What the sample sheet shows. "placeholder" = Exercise A, B, C with "xx" for sets, reps and RIR.
+// "real" = the person's own first exercises with their real sets and reps.
+const SAMPLE_VARIANT: "placeholder" | "real" = "placeholder";
+
+// The small note above the export button. It is worded to be clear and calm, because people have
+// to click through Google's permission screen. Change these two lines to change the note.
+const EXPORT_NOTE_LINES = [
+  "*Tracker saves to Google Drive, opens in Google Sheets.",
+  "Tap Continue, and tick the box if prompted."
+];
 
 export default function ReviewExport({ program, workouts, onBack, autoExport }: ReviewExportProps) {
   const { status } = useSession();
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exportedUrl, setExportedUrl] = useState<string | null>(null);
+  // The pop-up with a zoomed-in, unblurred sample of the sheet.
+  const [showSample, setShowSample] = useState(false);
+  // Pinch-to-zoom for the pop-up sample: 1 = fits the whole sheet, up to MAX = close up.
+  const [zoom, setZoom] = useState(1);
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const zoomRef = useRef(1);
+  zoomRef.current = zoom;
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!showSample || !box) return;
+    const MIN = 1;
+    const MAX = 4;
+    const clamp = (z: number) => Math.min(MAX, Math.max(MIN, z));
+    // Zoom around a point (x, y inside the box) so the spot under the fingers stays put.
+    const zoomAt = (next: number, x: number, y: number) => {
+      const el = boxRef.current;
+      if (!el) return;
+      const z0 = zoomRef.current;
+      const z1 = clamp(next);
+      if (z1 === z0) return;
+      const px = (el.scrollLeft + x) / z0;
+      const py = (el.scrollTop + y) / z0;
+      setZoom(z1);
+      requestAnimationFrame(() => {
+        el.scrollLeft = px * z1 - x;
+        el.scrollTop = py * z1 - y;
+      });
+    };
+    let startDist = 0;
+    let startZoom = 1;
+    const dist = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const mid = (t: TouchList) => {
+      const r = box.getBoundingClientRect();
+      return { x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top };
+    };
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        startDist = dist(e.touches);
+        startZoom = zoomRef.current;
+      }
+    };
+    const onMove = (e: TouchEvent) => {
+      if (e.touches.length === 2 && startDist > 0) {
+        e.preventDefault(); // stop the whole page zooming; we zoom the sheet instead
+        const m = mid(e.touches);
+        zoomAt(startZoom * (dist(e.touches) / startDist), m.x, m.y);
+      }
+    };
+    const onEnd = () => {
+      startDist = 0;
+    };
+    // A laptop trackpad pinch (or Ctrl + scroll wheel) arrives as a wheel event with Ctrl held.
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      const r = box.getBoundingClientRect();
+      zoomAt(zoomRef.current * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+    };
+    box.addEventListener("touchstart", onStart, { passive: true });
+    box.addEventListener("touchmove", onMove, { passive: false });
+    box.addEventListener("touchend", onEnd);
+    box.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      box.removeEventListener("touchstart", onStart);
+      box.removeEventListener("touchmove", onMove);
+      box.removeEventListener("touchend", onEnd);
+      box.removeEventListener("wheel", onWheel);
+    };
+  }, [showSample]);
+
+  const closeSample = () => {
+    setShowSample(false);
+    setZoom(1);
+  };
+
+  useEffect(() => {
+    if (!showSample) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeSample();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [showSample]);
 
   async function runExport() {
     setExporting(true);
@@ -114,11 +211,22 @@ export default function ReviewExport({ program, workouts, onBack, autoExport }: 
     }
   }
 
+  const isUL = program.split === "upper_lower_4";
+  const dayKeys = Object.keys(program.workouts);
+  const sampleProps = {
+    split: isUL ? "Upper / Lower" : "Full Body",
+    trainingDays: program.trainingDays,
+    priority: priorityLabel(program.priorities),
+    dayNames: [dayKeys[0], dayKeys[1] ?? dayKeys[0]] as [string, string],
+    variant: SAMPLE_VARIANT,
+    days: [program.workouts[dayKeys[0]], program.workouts[dayKeys[1] ?? dayKeys[0]]] as [ProgramExercise[], ProgramExercise[]]
+  };
+
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <p className="text-xs text-muted uppercase tracking-wider mb-1">Review &amp; export</p>
+          <p className="text-xs text-muted uppercase tracking-wider mb-1">Review &amp; Export</p>
           <h1 className="text-2xl font-bold text-ink">Your program summary</h1>
         </div>
         <button
@@ -139,7 +247,7 @@ export default function ReviewExport({ program, workouts, onBack, autoExport }: 
         </div>
         <div>
           <dt className="text-xs text-muted uppercase tracking-wider mb-1">Training days</dt>
-          <dd className="text-ink font-semibold">{program.trainingDays} / week</dd>
+          <dd className="text-ink font-semibold">{program.trainingDays}x/week</dd>
         </div>
         <div className="col-span-2">
           <dt className="text-xs text-muted uppercase tracking-wider mb-1">Priority</dt>
@@ -188,20 +296,72 @@ export default function ReviewExport({ program, workouts, onBack, autoExport }: 
         </a>
       ) : (
         <>
-          <p className="text-xs text-muted mb-3">
-            *Opens in Google Sheets
-            <br />
-            (tick box if asked)
-          </p>
+          <div className="grid grid-cols-[56%_1fr] sm:grid-cols-[62%_1fr] gap-x-4 sm:gap-x-6 mb-5">
+            {/* A blurred teaser of the sheet. Click it for a zoomed-in sample. */}
+            <button
+              type="button"
+              onClick={() => setShowSample(true)}
+              aria-label="Preview a sample of your tracker"
+              className="relative block w-full overflow-hidden rounded-control border border-border-soft cursor-zoom-in"
+            >
+              <div style={{ filter: "blur(3px)" }}>
+                <FitSheet width={SHEET_WIDTH}>
+                  <SheetSample {...sampleProps} />
+                </FitSheet>
+              </div>
+              <span
+                className="absolute inset-0 flex items-center justify-center text-lg sm:text-3xl font-extrabold tracking-[0.25em] text-white/90"
+                style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}
+              >
+                PREVIEW
+              </span>
+            </button>
+            <p className="self-end text-xs sm:text-sm text-muted text-left">
+              {EXPORT_NOTE_LINES[0]} <br className="hidden sm:inline" />
+              {EXPORT_NOTE_LINES[1]}
+            </p>
+            <p className="mt-2 text-center text-sm text-emerald-bright font-semibold">Tap to view</p>
+          </div>
           <button
             type="button"
             onClick={handleExportClick}
             disabled={exporting || status === "loading"}
             className="w-full rounded-control bg-emerald-fill text-white font-semibold px-6 py-3.5 hover:brightness-110 transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {exporting ? "Creating your sheet..." : "Give me my program!"}
+            {exporting ? "Creating your sheet..." : "Give me my program"}
           </button>
         </>
+      )}
+
+      {showSample && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 sm:p-6"
+          onClick={closeSample}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sample of your tracker"
+        >
+          <div
+            className="relative w-full max-w-[1100px] max-h-[94vh] flex flex-col rounded-card border border-border-soft bg-panel p-2 sm:p-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs text-muted">Pinch to zoom</span>
+              <button
+                type="button"
+                onClick={closeSample}
+                aria-label="Close the preview"
+                className="h-8 w-8 rounded-full border border-border-soft text-ink-2 hover:text-ink flex items-center justify-center"
+              >
+                &times;
+              </button>
+            </div>
+            <FitSheet width={SHEET_WIDTH} zoom={zoom} boxRef={boxRef} className="overflow-auto rounded-control min-h-0">
+              <SheetSample {...sampleProps} />
+            </FitSheet>
+            <p className="text-xs text-muted mt-3">*Sample sheet only. Your program will export with your selections.</p>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -26,8 +26,11 @@ export async function POST(req: NextRequest) {
     // First name from the Google sign-in, used to title the sheet ("Ethan's Program").
     const fullName = session.user?.name ?? "";
     const firstName = fullName.trim().split(/\s+/)[0] || null;
+    // The site address (NEXTAUTH_URL) lets Google fetch the logo picture for the top of the sheet.
+    const siteUrl = process.env.NEXTAUTH_URL || req.nextUrl.origin;
     const result = await exportProgramToSheets(session.accessToken, program as any, workouts as any, {
-      firstName
+      firstName,
+      siteUrl
     });
     return NextResponse.json(result);
   } catch (err) {

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
+import StartCard from "@/components/StartCard";
 import {
   generateProgram,
   Exercise,
@@ -29,12 +30,12 @@ const PRIORITY_OPTIONS: { value: string; label: string; sublabel?: string }[] = 
   { value: "arms", label: "Arms" },
   { value: "legs", label: "Legs" },
   { value: "glutes", label: "Glutes" },
-  { value: "none", label: "None", sublabel: "Balanced default" }
+  { value: "none", label: "Balanced" }
 ];
 
 const STEPS = ["Training days", "Priorities", "Your program"];
 
-type WizardStage = "days" | "priorities" | "generating" | "result";
+type WizardStage = "start" | "days" | "priorities" | "generating" | "result";
 
 // Must match the identical constant in components/ReviewExport.tsx exactly - that's where this
 // gets written (right before the full-page redirect to Google sign-in). A full OAuth redirect
@@ -45,13 +46,15 @@ type WizardStage = "days" | "priorities" | "generating" | "result";
 const PENDING_EXPORT_KEY = "programBuilderPendingExport";
 
 export default function BuildPage() {
-  const [stage, setStage] = useState<WizardStage>("days");
+  const [stage, setStage] = useState<WizardStage>("start");
   const [days, setDays] = useState<string | null>(null);
   const [priorities, setPriorities] = useState<Priority[]>([]);
   const [noneSelected, setNoneSelected] = useState(false);
   const [program, setProgram] = useState<Program | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [autoExport, setAutoExport] = useState(false);
+  // True while the final "Review & Export" screen is open. The 1-2-3 bubbles hide there.
+  const [inReview, setInReview] = useState(false);
 
   // Runs once, right when this page first loads - including right after coming back from the
   // Google sign-in redirect. If there's a saved pending export, restore the whole app straight to
@@ -67,6 +70,7 @@ export default function BuildPage() {
       setNoneSelected(restored.priorities.length === 0);
       setProgram(restored);
       setAutoExport(true);
+      setInReview(true);
       setStage("result");
     } catch {
       // Malformed/corrupt saved data - just fall through to the normal starting screen.
@@ -109,6 +113,27 @@ export default function BuildPage() {
     }, 600);
   }
 
+  // Clicking a bubble under the title. Step 1 always works; steps 2 and 3 need a days choice.
+  // Going back to an earlier step drops the built program (it is rebuilt from the picks).
+  function goToStep(index: number) {
+    if (stage === "generating") return;
+    if (index === 0) {
+      setStage("days");
+    } else if (index === 1) {
+      if (!days) return;
+      setStage("priorities");
+    } else {
+      if (!days) return;
+      if (stage === "result") return;
+      handleGenerate();
+      return;
+    }
+    setProgram(null);
+    setError(null);
+    setAutoExport(false);
+    setInReview(false);
+  }
+
   function handleStartOver() {
     setStage("days");
     setDays(null);
@@ -117,6 +142,7 @@ export default function BuildPage() {
     setProgram(null);
     setError(null);
     setAutoExport(false);
+    setInReview(false);
   }
 
   function handleBackToPriorities() {
@@ -129,27 +155,36 @@ export default function BuildPage() {
   }
 
   return (
-    <main className="min-h-screen bg-bg">
-      <nav className="flex items-center px-6 py-5 max-w-2xl mx-auto">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="h-7 w-7 rounded-full bg-ink text-bg font-bold text-xs flex items-center justify-center">
-            PB
-          </span>
-          <span className="font-semibold text-ink">Program Builder</span>
-        </Link>
-      </nav>
+    <main className="min-h-screen bg-bg overflow-x-hidden">
+      {/* The start screen has its own centred logo, so the top-left one is hidden there. */}
+      {stage !== "start" && (
+        <nav className="flex items-center px-6 py-5 max-w-2xl mx-auto">
+          <BrandLogo />
+        </nav>
+      )}
 
-      <div className="max-w-2xl mx-auto px-6 pb-24">
-        {stage !== "result" && (
+      <div className={"max-w-2xl mx-auto px-6 pb-24 " + (stage === "start" ? "pt-10 sm:pt-16" : "")}>
+        {stage !== "start" && (stage !== "result" || !inReview) && (
           <div className="mb-10">
-            <StepProgress steps={STEPS} currentIndex={stepIndex} />
+            <StepProgress
+              steps={STEPS}
+              currentIndex={stepIndex}
+              onStepClick={goToStep}
+              enabled={[true, days !== null, days !== null]}
+            />
           </div>
         )}
+
+        {stage === "start" && <StartCard onStart={() => setStage("days")} />}
 
         {stage === "days" && (
           <div>
             <h1 className="text-2xl font-bold text-ink mb-2">How many training days a week?</h1>
-            <p className="text-muted text-sm mb-6">2&ndash;3 days runs a Full Body split. 4 days runs Upper/Lower.</p>
+            <p className="text-muted text-sm mb-6">
+              Pick your preference
+              <br />
+              2&ndash;3 days runs a Full Body split. 4 days runs Upper/Lower.
+            </p>
             <ChipGroup
               options={DAY_OPTIONS}
               selected={days ? [days] : []}
@@ -164,7 +199,11 @@ export default function BuildPage() {
         {stage === "priorities" && (
           <div>
             <h1 className="text-2xl font-bold text-ink mb-2">Priority muscles</h1>
-            <p className="text-muted text-sm mb-6">Pick 1 or 2, or None for a balanced default.</p>
+            <p className="text-muted text-sm mb-6">
+              Which muscle group would you like to focus?
+              <br />
+              Pick up to 2, or none.
+            </p>
             <ChipGroup
               options={PRIORITY_OPTIONS}
               selected={noneSelected ? ["none"] : priorities}
@@ -189,7 +228,7 @@ export default function BuildPage() {
                 onClick={handleGenerate}
                 className="rounded-control bg-emerald-fill text-white font-semibold px-6 py-3 hover:brightness-110 transition"
               >
-                Build my program &rarr;
+                Build &rarr;
               </button>
             </div>
           </div>
@@ -204,6 +243,7 @@ export default function BuildPage() {
             onStartOver={handleStartOver}
             onBackToPriorities={handleBackToPriorities}
             autoShowReview={autoExport}
+            onReviewChange={setInReview}
           />
         )}
       </div>

@@ -1,13 +1,17 @@
 import { Program, ProgramExercise } from "./programGenerator";
-import { buildProgramSheet, buildProgressColorRequests, GridRange } from "./sheetLayout";
+import { buildProgramSheet, buildProgressColorRequests, fileTitleFor, GridRange } from "./sheetLayout";
 
 interface ExportResult {
   spreadsheetUrl: string;
 }
 
 export interface ExportOptions {
-  // Used for the Overview title ("Ethan's Program"). Left out, the title reads "Your Program".
+  // Used for the Overview title ("Ethan's Program") and the file name ("EGOHLIFT Program - Ethan").
+  // Left out, they read "Your Program" and "EGOHLIFT Program".
   firstName?: string | null;
+  // The web address of this site (for example https://egohlift.com). Used to point Google at the
+  // logo picture in the sheet. If left out, the sheet shows the name as text instead of the logo.
+  siteUrl?: string;
 }
 
 const SHEETS_URL = "https://sheets.googleapis.com/v4/spreadsheets";
@@ -115,8 +119,9 @@ export async function exportProgramToSheets(
   workouts: Record<string, ProgramExercise[]>,
   options: ExportOptions = {}
 ): Promise<ExportResult> {
-  const title = `Training Program - ${new Date().toLocaleDateString()}`;
-  const layout = buildProgramSheet(program, workouts, { title, firstName: options.firstName });
+  const title = fileTitleFor(options.firstName, program);
+  const logoUrl = options.siteUrl ? `${options.siteUrl.replace(/\/+$/, "")}/images/egohlift-logo-sheet.png` : undefined;
+  const layout = buildProgramSheet(program, workouts, { title, firstName: options.firstName, logoUrl });
 
   const res = await fetch(SHEETS_URL, {
     method: "POST",

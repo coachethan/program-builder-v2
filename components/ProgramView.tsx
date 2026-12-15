@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Exercise, Program, ProgramExercise, getRIR, getSwapOptions } from "@/lib/programGenerator";
 import { applySwap } from "@/lib/applySwap";
 import ExerciseRow from "./ExerciseRow";
@@ -16,6 +16,15 @@ interface ProgramViewProps {
   // True when we've just been restored from a Google sign-in redirect with a pending export -
   // jump straight to the review screen and let ReviewExport finish the export automatically.
   autoShowReview?: boolean;
+  // Tells the page whether the "Review & Export" screen is open, because the 1-2-3 step bubbles
+  // show on the program screen but are hidden on the final export screen.
+  onReviewChange?: (open: boolean) => void;
+}
+
+// "Chest / Arms", or "Balanced" when no priority was picked.
+function priorityText(priorities: string[]): string {
+  if (priorities.length === 0) return "Balanced";
+  return priorities.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(" / ");
 }
 
 interface SwapTarget {
@@ -28,7 +37,8 @@ export default function ProgramView({
   db,
   onStartOver,
   onBackToPriorities,
-  autoShowReview
+  autoShowReview,
+  onReviewChange
 }: ProgramViewProps) {
   const [workouts, setWorkouts] = useState(initialProgram.workouts);
   const workoutKeys = Object.keys(workouts);
@@ -38,6 +48,11 @@ export default function ProgramView({
   const [showReview, setShowReview] = useState(autoShowReview ?? false);
 
   const rir = getRIR(week);
+
+  useEffect(() => {
+    if (onReviewChange) onReviewChange(showReview);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showReview]);
 
   function handleSelectReplacement(replacement: Exercise) {
     if (!swapTarget) return;
@@ -82,6 +97,9 @@ export default function ProgramView({
             {initialProgram.trainingDays}-day &middot;{" "}
             {initialProgram.split === "upper_lower_4" ? "Upper / Lower" : "Full Body"}
           </h1>
+          <p className="text-sm text-muted mt-1">
+            Priority selected: <span className="text-ink-2 font-semibold">{priorityText(initialProgram.priorities)}</span>
+          </p>
         </div>
         <button
           type="button"
@@ -160,7 +178,7 @@ export default function ProgramView({
         onClick={() => setShowReview(true)}
         className="w-full mt-6 rounded-control border border-border text-ink font-semibold px-6 py-3.5 hover:border-emerald-bright transition-colors"
       >
-        Review &amp; export
+        Review &amp; Export
       </button>
 
       <SwapModal

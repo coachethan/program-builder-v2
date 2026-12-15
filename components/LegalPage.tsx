@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ReactNode } from "react";
-import { CONTACT_EMAIL, SITE_NAME } from "@/lib/siteConfig";
+import BrandLogo from "@/components/BrandLogo";
+import { CONTACT_EMAIL } from "@/lib/siteConfig";
 
 interface LegalPageProps {
   title: string;
@@ -12,12 +13,7 @@ export default function LegalPage({ title, updated, children }: LegalPageProps) 
   return (
     <main className="min-h-screen bg-bg">
       <nav className="flex items-center px-6 py-5 max-w-2xl mx-auto">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="h-7 w-7 rounded-full bg-ink text-bg font-bold text-xs flex items-center justify-center">
-            PB
-          </span>
-          <span className="font-semibold text-ink">{SITE_NAME}</span>
-        </Link>
+        <BrandLogo />
       </nav>
 
       <article className="max-w-2xl mx-auto px-6 pb-24">

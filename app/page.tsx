@@ -1,24 +1,18 @@
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import { generateProgram, getRIR, Exercise } from "@/lib/programGenerator";
 import exercisesRaw from "@/lib/exercises.json";
 
 const exercises = exercisesRaw as unknown as Exercise[];
 
 export default function LandingPage() {
-  // Real output, not mockup copy — a live sample from the actual engine (3-day, Chest priority),
-  // so the preview card shown to a visitor is honest about what they'll get.
   const sample = generateProgram(3, ["chest"], exercises);
   const previewWeeks = [1, 3, 6, 8];
 
   return (
     <main className="hero-glow min-h-screen">
       <nav className="flex items-center justify-between px-6 py-5 max-w-6xl mx-auto">
-        <div className="flex items-center gap-2.5">
-          <span className="h-7 w-7 rounded-full bg-ink text-bg font-bold text-xs flex items-center justify-center">
-            PB
-          </span>
-          <span className="font-semibold text-ink">Program Builder</span>
-        </div>
+        <BrandLogo />
         <Link
           href="/build"
           className="rounded-control bg-emerald-fill text-white font-semibold text-sm px-4 py-2 hover:brightness-110 transition"
@@ -78,13 +72,11 @@ export default function LandingPage() {
           </ul>
         </div>
 
-        {/* Live preview card — same pattern as the reference's device mockup, but driven by real generator output */}
         <div className="rounded-card overflow-hidden border border-border-soft shadow-2xl">
           <div className="bg-panel px-5 py-4 flex items-center justify-between border-b border-border-soft">
             <div className="flex items-center gap-2.5">
-              <span className="h-6 w-6 rounded-full bg-ink text-bg font-bold text-[10px] flex items-center justify-center">
-                PB
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/egohlift-icon.svg" alt="" className="h-6 w-auto" />
               <span className="text-ink text-sm font-semibold">Program preview</span>
             </div>
             <span className="flex items-center gap-1.5 text-xs text-emerald-bright">

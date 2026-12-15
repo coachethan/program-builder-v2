@@ -6,6 +6,11 @@ import {
   buildProgressColorRequests,
   CellData,
   COLUMN_HEADERS,
+  dateLabel,
+  fileTitleFor,
+  LOGO_ROWS,
+  OVERVIEW_ROWS,
+  tabTitleFor,
   GridRange,
   HOW_TO_1,
   HOW_TO_2,
@@ -45,19 +50,102 @@ function upperLower(): Program {
   return generateProgram(4, ["legs"], exercises);
 }
 
-test("one tab called Program, and nothing is frozen so the Overview scrolls away", () => {
+test("one tab named after the person, and nothing is frozen so the Overview scrolls away", () => {
   const layout = build(fullBody());
   const sheet = layout.spreadsheet.sheets[0];
   expect(layout.spreadsheet.sheets).toHaveLength(1);
-  expect(sheet.properties.title).toBe("Program");
+  expect(sheet.properties.title).toBe("Your program 3x FB");
   expect(Object.keys(sheet.properties.gridProperties)).toEqual(["rowCount", "columnCount", "hideGridlines"]);
 });
 
 test("title uses the first name, and falls back to Your Program", () => {
-  expect(textOf(cells(build(fullBody(), "Ethan"))[0][1])).toBe("Ethan\u2019s Program");
-  expect(textOf(cells(build(fullBody(), null))[0][1])).toBe("Your Program");
+  expect(textOf(cells(build(fullBody(), "Ethan"))[LOGO_ROWS][1])).toBe("Ethan\u2019s Program");
+  expect(titleFor("A".repeat(40))).toBe(`${"A".repeat(14)}\u2019s Program`);
+  expect(textOf(cells(build(fullBody(), null))[LOGO_ROWS][1])).toBe("Your Program");
   expect(titleFor("")).toBe("Your Program");
   expect(titleFor("   ")).toBe("Your Program");
+});
+
+test("the tab is named: first name, program, 2/3/4x, FB or U/L", () => {
+  expect(tabTitleFor("Ethan", fullBody())).toBe("Ethan program 3x FB");
+  expect(tabTitleFor("Ethan", generateProgram(2, ["chest"], exercises))).toBe("Ethan program 2x FB");
+  expect(tabTitleFor("Ethan", upperLower())).toBe("Ethan program 4x U/L");
+  expect(tabTitleFor("  Ethan  ", fullBody())).toBe("Ethan program 3x FB");
+  expect(tabTitleFor(null, fullBody())).toBe("Your program 3x FB");
+  expect(tabTitleFor("A".repeat(50), fullBody())).toBe(`${"A".repeat(30)} program 3x FB`);
+  expect(build(upperLower(), "Ethan").spreadsheet.sheets[0].properties.title).toBe("Ethan program 4x U/L");
+});
+
+test("the file in Google Drive is named: first name, 2/3/4x, FB or U/L, program - date", () => {
+  const day = new Date("2026-12-01T05:00:00Z");
+  expect(dateLabel(day)).toBe("1 Dec 2026");
+  expect(fileTitleFor("Ethan", fullBody(), day)).toBe("Ethan 3x FB program - 1 Dec 2026");
+  expect(fileTitleFor("Ethan", upperLower(), day)).toBe("Ethan 4x U/L program - 1 Dec 2026");
+  expect(fileTitleFor("Ethan", generateProgram(2, ["chest"], exercises), day)).toBe("Ethan 2x FB program - 1 Dec 2026");
+  expect(fileTitleFor(null, fullBody(), day)).toBe("My 3x FB program - 1 Dec 2026");
+  expect(fileTitleFor("   ", fullBody(), day)).toBe("My 3x FB program - 1 Dec 2026");
+  expect(fileTitleFor("A".repeat(50), fullBody(), day)).toBe(`${"A".repeat(30)} 3x FB program - 1 Dec 2026`);
+  // Singapore time: 17:00 UTC on 30 Nov is already 1 Dec there.
+  expect(dateLabel(new Date("2026-11-30T17:00:00Z"))).toBe("1 Dec 2026");
+});
+
+test("the overview title and week banners are in Alfa Slab One, everything else in Nunito", () => {
+  const g = cells(build(fullBody(), "Ethan"));
+  const font = (cell: CellData) => cell.userEnteredFormat?.textFormat.fontFamily;
+  const t = LOGO_ROWS + 1;
+  expect(font(g[LOGO_ROWS][1])).toBe("Alfa Slab One");
+  for (let week = 1; week <= WEEKS; week++) expect(font(g[0][weekStartCol(week)])).toBe("Alfa Slab One");
+  const c0 = weekStartCol(1);
+  [g[t + 1][1], g[t + 1][2], g[t + 4][1], g[1][c0], g[2][c0], g[3][c0], g[3][c0 + 3]].forEach((cell) =>
+    expect(font(cell)).toBe("Nunito")
+  );
+  // The logo area falls back to Alfa Slab One text when no logo address is given (4 wide by 3 tall).
+  let slabCells = 0;
+  g.forEach((row) => row.forEach((cell) => { if (font(cell) === "Alfa Slab One") slabCells++; }));
+  expect(slabCells).toBe(4 + 12 + WEEKS * 8);
+});
+
+test("everything is bold except the Alfa Slab One cells, and all text is centred both ways", () => {
+  const g = cells(build(fullBody(), "Ethan"));
+  g.forEach((row) =>
+    row.forEach((cell) => {
+      const f = cell.userEnteredFormat;
+      if (!f || cell.userEnteredValue === undefined) return;
+      expect(f.horizontalAlignment).toBe("CENTER");
+      expect(f.verticalAlignment).toBe("MIDDLE");
+      expect(f.textFormat.bold).toBe(f.textFormat.fontFamily !== "Alfa Slab One");
+    })
+  );
+});
+
+test("the logo sits on black above the overview, using the IMAGE formula", () => {
+  const layout = buildProgramSheet(fullBody(), fullBody().workouts, {
+    title: "Test",
+    firstName: "Ethan",
+    logoUrl: "https://example.com/images/egohlift-logo-sheet.png"
+  });
+  const g = cells(layout);
+  expect(g[0][0].userEnteredValue?.formulaValue).toBe('=IMAGE("https://example.com/images/egohlift-logo-sheet.png",1)');
+  expect(g[0][0].userEnteredFormat?.backgroundColor).toEqual({ red: 0, green: 0, blue: 0 });
+  const merge = layout.spreadsheet.sheets[0].merges.find((m) => m.startRowIndex === 0 && m.startColumnIndex === 0);
+  expect(merge!.endRowIndex).toBe(LOGO_ROWS);
+  expect(merge!.endColumnIndex).toBe(4);
+  // The overview title starts right under the logo.
+  expect(textOf(g[LOGO_ROWS][1])).toBe("Your Program".replace("Your", "Ethan\u2019s"));
+  expect(OVERVIEW_ROWS).toBe(16 + LOGO_ROWS + 1);
+});
+
+test("signature green banners with dark text, and a lighter green for the cells to fill in", () => {
+  const g = cells(build(fullBody(), "Ethan"));
+  const bg = (cell: CellData) => cell.userEnteredFormat?.backgroundColor;
+  const c0 = weekStartCol(1);
+  const green = { red: 0x34 / 255, green: 0xd3 / 255, blue: 0x99 / 255 };
+  expect(bg(g[0][c0])).toEqual(green);
+  expect(bg(g[LOGO_ROWS + 5][1])).toEqual(green);
+  expect(g[0][c0].userEnteredFormat?.textFormat.foregroundColor).toEqual({ red: 0x0b / 255, green: 0x0e / 255, blue: 0x14 / 255 });
+  const input = bg(g[3][c0 + 4])!;
+  expect(input).toEqual({ red: 0xe9 / 255, green: 0xfb / 255, blue: 0xf3 / 255 });
+  expect(input.red).toBeGreaterThan(0xd1 / 255); // lighter than the old fill (#D1FAE5)
 });
 
 test("overview wording is exactly as specified", () => {
@@ -80,14 +168,17 @@ test("overview wording is exactly as specified", () => {
 
 test("overview shows split, training days and priority, and the RIR by week table", () => {
   const g = cells(build(fullBody()));
-  expect([textOf(g[1][1]), textOf(g[1][2])]).toEqual(["Split", "Full Body"]);
-  expect([textOf(g[2][1]), textOf(g[2][2])]).toEqual(["Training days", "3 / week"]);
-  expect([textOf(g[3][1]), textOf(g[3][2])]).toEqual(["Priority", "Chest"]);
-  expect([textOf(g[11][1]), textOf(g[11][2])]).toEqual(["Week 1", "1-2"]);
-  expect([textOf(g[12][1]), textOf(g[12][2])]).toEqual(["Weeks 2-5", "1"]);
-  expect([textOf(g[13][1]), textOf(g[13][2])]).toEqual(["Weeks 6-8", "0"]);
+  const t = LOGO_ROWS + 1;
+  expect([textOf(g[t + 1][1]), textOf(g[t + 1][2])]).toEqual(["Split", "Full Body"]);
+  expect([textOf(g[t + 2][1]), textOf(g[t + 2][2])]).toEqual(["Training days", "3x/week"]);
+  expect([textOf(g[t + 3][1]), textOf(g[t + 3][2])]).toEqual(["Priority", "Chest"]);
+  expect([textOf(g[t + 11][1]), textOf(g[t + 11][2])]).toEqual(["Week 1", "1-2"]);
+  expect([textOf(g[t + 12][1]), textOf(g[t + 12][2])]).toEqual(["Weeks 2-5", "1"]);
+  expect([textOf(g[t + 13][1]), textOf(g[t + 13][2])]).toEqual(["Weeks 6-8", "0"]);
   const none = cells(build(generateProgram(3, [], exercises)));
-  expect(textOf(none[3][2])).toBe("None");
+  expect(textOf(none[t + 3][2])).toBe("Balanced");
+  const two = cells(build(generateProgram(3, ["chest", "arms"], exercises)));
+  expect(textOf(two[t + 3][2])).toBe("Chest / Arms");
 });
 
 test("weeks run left to right on the same row", () => {
@@ -239,8 +330,8 @@ test("2 days a week: Full Body A and B", () => {
     expect(textOf(g[11][c0])).toBe("Full Body B");
   }
   expect(layout.progressRanges).toHaveLength(WEEKS * 2);
-  expect(textOf(g[1][2])).toBe("Full Body");
-  expect(textOf(g[2][2])).toBe("2 / week");
+  expect(textOf(g[LOGO_ROWS + 2][2])).toBe("Full Body");
+  expect(textOf(g[LOGO_ROWS + 3][2])).toBe("2x/week");
 });
 
 test("4 days a week: Upper A, Lower A, Upper B, Lower B stack vertically in every week", () => {
@@ -258,7 +349,7 @@ test("4 days a week: Upper A, Lower A, Upper B, Lower B stack vertically in ever
     expect(textOf(g[18][c0])).toBe(textOf(g[3][c0]));
     expect(textOf(g[26][c0])).toBe(textOf(g[11][c0]));
   }
-  expect(textOf(g[1][2])).toBe("Upper / Lower");
+  expect(textOf(g[LOGO_ROWS + 2][2])).toBe("Upper / Lower");
 });
 
 test("edits made on the site carry into every copy of the table", () => {
@@ -277,11 +368,11 @@ test("removing exercises or whole days does not break the layout", () => {
   const program = fullBody();
   const fewer = { "Full Body A": program.workouts["Full Body A"].slice(0, 2) };
   const small = build(program, "Ethan", fewer);
-  expect(small.spreadsheet.sheets[0].properties.gridProperties.rowCount).toBe(16);
+  expect(small.spreadsheet.sheets[0].properties.gridProperties.rowCount).toBe(20);
   expect(small.progressRanges).toHaveLength(WEEKS * 3);
   const empty = build(program, "Ethan", { "Full Body A": [] });
   expect(empty.progressRanges).toHaveLength(0);
-  expect(empty.spreadsheet.sheets[0].properties.gridProperties.rowCount).toBe(16);
+  expect(empty.spreadsheet.sheets[0].properties.gridProperties.rowCount).toBe(20);
 });
 
 test("column and row sizes: lots of room to type, and sizes match the grid", () => {
@@ -333,7 +424,8 @@ function fitProblems(layout: SheetLayout): string[] {
       for (let i = r; i < r2; i++) height += heights[i];
       const size = cell.userEnteredFormat.textFormat.fontSize;
       const bold = cell.userEnteredFormat.textFormat.bold;
-      const charPx = 7 * (size / 10) * (bold ? 1.1 : 1);
+      const wide = cell.userEnteredFormat.textFormat.fontFamily === "Alfa Slab One" ? 1.9 : 1;
+      const charPx = 7 * (size / 10) * (bold ? 1.1 : 1) * wide;
       const lines = Math.ceil((text.length * charPx) / (width - 10));
       const needed = lines * size * 1.87;
       if (needed > height) problems.push(`row ${r} col ${c} "${text}" needs ${Math.round(needed)}px, has ${height}px`);
