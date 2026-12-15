@@ -1,6 +1,7 @@
 import LandingView from "./LandingView";
 
-// Version 1: the full page, with the three paid services and the enquiry form.
-export default function LandingVersion1() {
-  return <LandingView version={1} />;
+// The main landing page (/landing) is version 2: no prices shown, the only way to apply is the
+// enquiry form. Version 1 (the full page with the three paid services) lives at /landing/v1.
+export default function Landing() {
+  return <LandingView version={2} />;
 }

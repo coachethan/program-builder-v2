@@ -242,7 +242,7 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
           <a className="btn b2" href="#ch3">Learn more</a>
         </div>
         <div className="btns" style={{ marginTop: 12 }}>
-          <a className="btn b3" href={LINKS.builder}><span className="g">FREE</span> Program Builder</a>
+          <a className="btn b3" href={LINKS.builder}><span className="g">FREE</span> PROGRAM BUILDER</a>
         </div>
         <div className="stats">
           <div><b>100%</b><span>personalized</span></div><i className="sep" />

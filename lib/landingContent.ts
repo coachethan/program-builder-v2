@@ -35,7 +35,7 @@ export const FEATURES = [
 export const STEPS = [
   { i: "check", t: "Apply", l: "Take your first step into your transformation.", d: "Apply for your desired service & let’s get to work" },
   { i: "dumbbell", t: "Get your program", l: "Receive a fully customized program sheet designed specifically for your goals and lifestyle", d: "(includes video walkthrough)" },
-  { i: "trend", t: "The work", l: "The transformation begins.", d: "Execute the plan with ongoing support, form checks, and weekly check-ins. Ethan oversees everything and makes continuous adjustments as required - all to keep you progressing." },
+  { i: "trend", t: "The work", l: "The transformation begins.", br: true, d: "Execute the plan with ongoing support, form checks, and weekly check-ins. Ethan oversees everything and makes continuous adjustments as required - all to keep you progressing." },
 ];
 
 // Version 2 of the page uses this for step 1 (the other two steps stay the same).
@@ -44,15 +44,15 @@ export const STEP1_V2 = { i: "check", t: "Apply", l: "Take the first step into y
 export const INCLUDED = [
   "All-access premium 1:1 coaching",
   "24/7 direct communication with Ethan",
-  "Individualized program - form checks, nutrition guidance, metrics tracking, on-going adjustments",
+  "Individualized program - form checks, nutrition guidance, metrics tracking, on-going adjustments.",
   "Weekly check-ins - structured feedback and weekly review",
   "Continuously calibrated, designed for your best progress.",
 ];
 
 export const TEAM_INCLUDED = [
   "Custom programming by Ethan",
-  "Pick from your desired training split - 3, 4 or 5 training days",
-  "Programs updated weekly, new training cycle released every 8-12 weeks",
+  "Pick from your desired training split - 3, 4 or 5 training days.",
+  "Programs updated weekly, new training cycle released every 8-12 weeks.",
   "Uses the same 1:1 coaching sheets (includes exercise demos/substitutes)",
   "New priority muscle focus every training block, start wherever you join.",
 ];
@@ -82,7 +82,7 @@ export const FAQ: { q: string; a: string[]; v1Only?: boolean }[] = [
     "*the guarantee applies to 1:1 Coaching (online/in-person) with a minimum 8-week commitment period."] },
   { q: "Who is this for?", a: [
     "**Everyone.**",
-    "From the skinny-fat 9 to 5 working adult, to the parent who let themselves go, to the competitive bodybuilder, or the complete newbie who has never stepped foot in a gym. Everyone will benefit from a second pair of eyes overseeing their training (I also have my own coach).",
+    "From the skinny-fat 9 to 5 working adult, to the parent who let themselves go, to the competitive bodybuilder, or the complete newbie who has never stepped foot in a gym - everyone will benefit from a second pair of eyes overseeing their training (I too have my own coach).",
     "Regardless of experience levels, EGOHLIFT coaching will be tailored for your personal best experience."] },
   { q: "Why can’t I just do this myself?", a: [
     "You certainly can, heck I encourage you do (and you even have a free program builder now, sweet!)",
