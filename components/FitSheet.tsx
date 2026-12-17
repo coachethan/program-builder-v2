@@ -19,8 +19,8 @@ export default function FitSheet({
   boxRef?: MutableRefObject<HTMLDivElement | null>;
   children: ReactNode;
 }) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const inner = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(0.3);
   const [height, setHeight] = useState(0);
 
