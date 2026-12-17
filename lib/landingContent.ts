@@ -83,10 +83,11 @@ export const FAQ: { q: string; a: string[]; v1Only?: boolean }[] = [
   { q: "Who is this for?", a: [
     "**Everyone.**",
     "From the skinny-fat 9 to 5 working adult, to the parent who let themselves go, to the competitive bodybuilder, or the complete newbie who has never stepped foot in a gym - everyone will benefit from a second pair of eyes overseeing their training (I too have my own coach).",
-    "Regardless of experience levels, EGOHLIFT coaching will be tailored for your personal best experience."] },
+    "Regardless of experience level, EGOHLIFT coaching will be tailored for your best experience.",
+    "If you feel like you’re putting in the work, but you’re not seeing the results you want... this is exactly what this is for."] },
   { q: "Why can’t I just do this myself?", a: [
-    "You certainly can, heck I encourage you do (and you even have a free program builder now, sweet!)",
-    "But, if you’ve been spinning your wheels, training for >1yr and your physique still doesn’t match the time and effort you’ve put in.. unfortunately a one-size-fits-all program template can only help so much. Because you’ll soon realize, effort is not your problem.. guesswork is.",
+    `You certainly can, heck I encourage you do (and you even have a [free program builder](${LINKS.builder}) now, sweet!)`,
+    "But if you’ve been spinning your wheels, training consistently for some time now, and yet your physique still doesn’t match the time and effort you’ve put in.. unfortunately a one-size-fits-all program template can only help so much. Because you’ll soon realize, effort is not your problem.. guesswork is.",
     "As I said in the video, the information is out there if you care to figure things out for yourself - same way I educated myself, there are no secret hacks. The journey’s the same, I just help clients get on track and on their way faster than they would themselves.. while most people are either lost or stuck in the middle of the road. Crawl, walk, or drive - you decide."] },
   { q: "How many times per week will I need to train to see results?", a: [
     "This will be discussed further as your program will be tailored to fit your schedule, but you can expect 3-4 training days per week for 45-60mins a time, which will be plenty for most to maximize results. Some of the transformations you see above were from 2 training days a week (yes **twice** per week, not a typo)",
@@ -100,6 +101,6 @@ export const FAQ: { q: string; a: string[]; v1Only?: boolean }[] = [
     "Upon successful payment, you will receive a confirmation email to gain access to your selected training team sheets (including a video walkthrough and FAQ on how to navigate the team sheets)."] },
   { q: "Why EGOHLIFT COACHING?", a: [
     "- **I’m in your pocket, 24/7.** Not a PDF file, not a Ched Gipeeti 4x12 program, not a “how’re things” once every 2 weeks. You get a personal coach - one who communicates, provides consistent feedback, and focuses on the few variables that actually move the needle.",
-    "- **I will be the bad guy.** I will call out your BS, I will challenge your mentality, I will initiate difficult conversations if necessary. If that is what is needed for you to take ownership over your health & wellness, I will gladly play the role of that one wake-up call before your epic hero transformation montage scene.",
-    "- **I’m as invested as you are.** My goal is to impart all I know into a few key principles so you’re not just taking orders blindly. You’ll learn the why behind each cue, adjustment, decision - and keep the habits we’ve built so you can continue making progress for life, with or without me. There will be no spoon-feeding here just to keep you around.. you’ll learn how to fish, and I pass you the rod."] },
+    "- **I’m as invested as you are.** My goal is to impart all I know into a few key principles so you’re not just taking orders blindly. You’ll learn the why behind each cue, adjustment, decision - and keep the habits we’ve built so you can continue making progress for life, with or without me. There will be no spoon-feeding here just to keep you around.. you’ll learn how to fish, and I pass you the rod.",
+    "- **I will be the bad guy.** I will call out your BS, I will challenge your mentality, I will initiate difficult conversations if necessary. If that is what is needed for you to take ownership over your health & wellness, I will gladly play the role of that one wake-up call before your epic hero transformation montage scene."] },
 ];
