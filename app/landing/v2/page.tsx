@@ -1,6 +1,7 @@
 import LandingView from "../LandingView";
 
-// Version 2: no prices shown. The only way to apply is the enquiry form.
-export default function LandingVersion2() {
-  return <LandingView version={2} />;
+// /landing/v2: the full page with the three paid services (1:1, Online Training Teams, Custom
+// Program Template) and the enquiry form. The main /landing page is the form-only version.
+export default function LandingWithServices() {
+  return <LandingView version={1} />;
 }

@@ -70,33 +70,34 @@ export default function ReviewExport({ program, workouts, onBack, autoExport }: 
   const [exportedUrl, setExportedUrl] = useState<string | null>(null);
   // The pop-up with a zoomed-in, unblurred sample of the sheet.
   const [showSample, setShowSample] = useState(false);
-  // Pinch-to-zoom for the pop-up sample: 1 = fits the whole sheet, up to MAX = close up.
+  // Zoom for the pop-up sample: 1 = fits the whole sheet, up to MAX = close up. Works by pinching
+  // (phones), the zoom slider, Ctrl + scroll (trackpads), and click-and-drag to move around.
   const [zoom, setZoom] = useState(1);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const zoomRef = useRef(1);
   zoomRef.current = zoom;
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 4;
+
+  // Zoom around a point (x, y inside the box) so the spot under the fingers or mouse stays put.
+  const zoomAt = (next: number, x: number, y: number) => {
+    const el = boxRef.current;
+    if (!el) return;
+    const z0 = zoomRef.current;
+    const z1 = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next));
+    if (z1 === z0) return;
+    const px = (el.scrollLeft + x) / z0;
+    const py = (el.scrollTop + y) / z0;
+    setZoom(z1);
+    requestAnimationFrame(() => {
+      el.scrollLeft = px * z1 - x;
+      el.scrollTop = py * z1 - y;
+    });
+  };
 
   useEffect(() => {
     const box = boxRef.current;
     if (!showSample || !box) return;
-    const MIN = 1;
-    const MAX = 4;
-    const clamp = (z: number) => Math.min(MAX, Math.max(MIN, z));
-    // Zoom around a point (x, y inside the box) so the spot under the fingers stays put.
-    const zoomAt = (next: number, x: number, y: number) => {
-      const el = boxRef.current;
-      if (!el) return;
-      const z0 = zoomRef.current;
-      const z1 = clamp(next);
-      if (z1 === z0) return;
-      const px = (el.scrollLeft + x) / z0;
-      const py = (el.scrollTop + y) / z0;
-      setZoom(z1);
-      requestAnimationFrame(() => {
-        el.scrollLeft = px * z1 - x;
-        el.scrollTop = py * z1 - y;
-      });
-    };
     let startDist = 0;
     let startZoom = 1;
     const dist = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -127,16 +128,46 @@ export default function ReviewExport({ program, workouts, onBack, autoExport }: 
       const r = box.getBoundingClientRect();
       zoomAt(zoomRef.current * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
     };
+    // Click and drag to move around once zoomed in.
+    let dragging = false;
+    let sx = 0;
+    let sy = 0;
+    let sl = 0;
+    let st = 0;
+    const onDown = (e: MouseEvent) => {
+      if (zoomRef.current <= 1 || e.button !== 0) return;
+      dragging = true;
+      sx = e.clientX;
+      sy = e.clientY;
+      sl = box.scrollLeft;
+      st = box.scrollTop;
+      e.preventDefault();
+    };
+    const onDrag = (e: MouseEvent) => {
+      if (!dragging) return;
+      box.scrollLeft = sl - (e.clientX - sx);
+      box.scrollTop = st - (e.clientY - sy);
+    };
+    const onUp = () => {
+      dragging = false;
+    };
     box.addEventListener("touchstart", onStart, { passive: true });
     box.addEventListener("touchmove", onMove, { passive: false });
     box.addEventListener("touchend", onEnd);
     box.addEventListener("wheel", onWheel, { passive: false });
+    box.addEventListener("mousedown", onDown);
+    window.addEventListener("mousemove", onDrag);
+    window.addEventListener("mouseup", onUp);
     return () => {
       box.removeEventListener("touchstart", onStart);
       box.removeEventListener("touchmove", onMove);
       box.removeEventListener("touchend", onEnd);
       box.removeEventListener("wheel", onWheel);
+      box.removeEventListener("mousedown", onDown);
+      window.removeEventListener("mousemove", onDrag);
+      window.removeEventListener("mouseup", onUp);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showSample]);
 
   const closeSample = () => {
@@ -346,7 +377,25 @@ export default function ReviewExport({ program, workouts, onBack, autoExport }: 
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-muted">Pinch to zoom</span>
+              <span className="text-xs text-muted hidden sm:inline">Drag to move around when zoomed in</span>
+              <span className="text-xs text-muted sm:hidden">Pinch to zoom</span>
+              <div className="flex items-center gap-3">
+                <label className="flex items-center gap-2 text-xs text-muted">
+                  Zoom
+                  <input
+                    type="range"
+                    min={MIN_ZOOM}
+                    max={MAX_ZOOM}
+                    step={0.05}
+                    value={zoom}
+                    aria-label="Zoom the sample"
+                    onChange={(e) => {
+                      const el = boxRef.current;
+                      if (el) zoomAt(parseFloat(e.target.value), el.clientWidth / 2, el.clientHeight / 2);
+                    }}
+                    className="w-24 sm:w-40 accent-emerald-bright"
+                  />
+                </label>
               <button
                 type="button"
                 onClick={closeSample}
@@ -355,8 +404,14 @@ export default function ReviewExport({ program, workouts, onBack, autoExport }: 
               >
                 &times;
               </button>
+              </div>
             </div>
-            <FitSheet width={SHEET_WIDTH} zoom={zoom} boxRef={boxRef} className="overflow-auto rounded-control min-h-0">
+            <FitSheet
+              width={SHEET_WIDTH}
+              zoom={zoom}
+              boxRef={boxRef}
+              className={"overflow-auto rounded-control min-h-0 select-none " + (zoom > 1 ? "cursor-grab active:cursor-grabbing" : "")}
+            >
               <SheetSample {...sampleProps} />
             </FitSheet>
             <p className="text-xs text-muted mt-3">*Sample sheet only. Your program will export with your selections.</p>

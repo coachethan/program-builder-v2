@@ -48,9 +48,42 @@ const Ph = ({ src, label }: { src: string; label: string }) => (
 function Results() {
   const ref = useRef<HTMLDivElement>(null);
   const [a, setA] = useState(0);
+  const N = RESULT_CLIENTS;
+  const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const step = () => {
     const k = ref.current!.children;
     return k.length > 1 ? (k[1] as HTMLElement).offsetLeft - (k[0] as HTMLElement).offsetLeft : 1;
+  };
+  // The cards are shown three times in a row (before, middle, after). We rest on the middle set, and
+  // after each swipe we quietly jump back to it, so going past the last card lands on the first
+  // (and the other way round) with no end.
+  useEffect(() => {
+    if (ref.current) ref.current.scrollLeft = N * step();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [N]);
+  const normalize = () => {
+    const el = ref.current;
+    if (!el) return;
+    const s = step();
+    const set = N * s;
+    const pos = el.scrollLeft;
+    let np = pos;
+    if (pos < set - 2) np = pos + set;
+    else if (pos > 2 * set - s + 2) np = pos - set;
+    if (np !== pos) {
+      el.style.scrollSnapType = "none";
+      el.scrollLeft = np;
+      requestAnimationFrame(() => {
+        el.style.scrollSnapType = "";
+      });
+    }
+  };
+  const onScroll = () => {
+    const el = ref.current;
+    if (!el) return;
+    setA((((Math.round(el.scrollLeft / step()) % N) + N) % N));
+    if (idle.current) clearTimeout(idle.current);
+    idle.current = setTimeout(normalize, 140);
   };
   const by = (d: number) => ref.current!.scrollBy({ left: d * step(), behavior: "smooth" });
   const drag = useRef({ x: 0, s: 0, on: false });
@@ -67,21 +100,24 @@ function Results() {
         onMouseDown={(e) => { drag.current = { x: e.clientX, s: ref.current!.scrollLeft, on: true }; }}
         onMouseMove={(e) => { if (drag.current.on) { ref.current!.classList.add("drg"); ref.current!.scrollLeft = drag.current.s - (e.clientX - drag.current.x); } }}
         onMouseUp={release} onMouseLeave={release}
-        onScroll={() => setA(Math.min(RESULT_CLIENTS - 1, Math.round(ref.current!.scrollLeft / step())))}>
-        {Array.from({ length: RESULT_CLIENTS }, (_, i) => (
-          <div className="cd" key={i}>
-            <b>Client {i + 1}</b>
-            <div className="pair">
-              <Ph src={`/images/results/result-${p2(i * 2 + 1)}.jpg`} label="Before" />
-              <Ph src={`/images/results/result-${p2(i * 2 + 2)}.jpg`} label="After" />
+        onScroll={onScroll}>
+        {Array.from({ length: 3 * N }, (_, k) => {
+          const i = k % N;
+          return (
+            <div className="cd" key={k}>
+              <b>Client {i + 1}</b>
+              <div className="pair">
+                <Ph src={`/images/results/result-${p2(i * 2 + 1)}.jpg`} label="Before" />
+                <Ph src={`/images/results/result-${p2(i * 2 + 2)}.jpg`} label="After" />
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <button className="ar r" aria-label="Next" onClick={() => by(1)}><I n="right" /></button>
       <div className="dots">
-        {Array.from({ length: RESULT_CLIENTS }, (_, i) => (
-          <i key={i} className={i === a ? "on" : ""} onClick={() => ref.current!.scrollTo({ left: i * step(), behavior: "smooth" })} />
+        {Array.from({ length: N }, (_, i) => (
+          <i key={i} className={i === a ? "on" : ""} onClick={() => ref.current!.scrollTo({ left: (N + i) * step(), behavior: "smooth" })} />
         ))}
       </div>
     </div>
@@ -362,7 +398,7 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
           <Deck />
           <ul>{SIDE_EFFECTS.map((s) => <li key={s}>{s}</li>)}</ul>
         </div>
-        <h2 className="mt2">You’ve got questions?<br />I’ve got answers</h2>
+        <h2 className="mt2" id="faq">You’ve got questions?<br />I’ve got answers</h2>
         <div className="fq">
           {faqs.map((f, i) => (
             <div className={"fi" + (open === i ? " on" : "")} id={"faq-" + (i + 1)} key={f.q}>

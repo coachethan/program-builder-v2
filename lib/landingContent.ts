@@ -21,6 +21,7 @@ export const NAV: [string, string][] = [
   ["Transformations", "ch2"],
   ["What you get", "ch3"],
   ["Next steps", "ch4"],
+  ["FAQ", "faq"],
 ];
 
 export const FEATURES = [
@@ -82,8 +83,7 @@ export const FAQ: { q: string; a: string[]; v1Only?: boolean }[] = [
     "*the guarantee applies to 1:1 Coaching (online/in-person) with a minimum 8-week commitment period."] },
   { q: "Who is this for?", a: [
     "**Everyone.**",
-    "From the skinny-fat 9 to 5 working adult, to the parent who let themselves go, to the competitive bodybuilder, or the complete newbie who has never stepped foot in a gym - everyone will benefit from a second pair of eyes overseeing their training (I too have my own coach).",
-    "Regardless of experience level, EGOHLIFT coaching will be tailored for your best experience.",
+    "From the skinny-fat 9 to 5 working adult, to the parent who let themselves go, to the competitive bodybuilder, or the complete newbie who has never stepped foot in a gym - everyone will benefit from a second pair of eyes overseeing their training (I too have my own coach). Regardless of experience level, EGOHLIFT coaching will be tailored for your best experience.",
     "If you feel like you’re putting in the work, but you’re not seeing the results you want... this is exactly what this is for."] },
   { q: "Why can’t I just do this myself?", a: [
     `You certainly can, heck I encourage you do (and you even have a [free program builder](${LINKS.builder}) now, sweet!)`,

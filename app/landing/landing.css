@@ -212,3 +212,11 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .tiers .svc .sub2{margin:6px 0 16px;line-height:1.5}
 .tiers .svc .gl{margin:6px 0 16px}
 .lp .fb a.rich-link{color:#fff}.lp .fb a.rich-link:hover{color:var(--g)}
+
+/* round 8: green glow behind the closing "Ready to transform" block, and the FAQ link in the header */
+#faq{scroll-margin-top:76px}
+.close{position:relative;isolation:isolate;padding:90px 0 60px}
+.close::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1200px;max-width:180vw;height:560px;transform:translate(-50%,-50%);background:radial-gradient(closest-side, rgba(52,211,153,.30), rgba(52,211,153,.11) 55%, rgba(52,211,153,0) 100%)}
+
+/* round 8b: bigger title on phones, so it clearly reads as the heading */
+@media(max-width:819px){.lp h1{font-size:clamp(36px,10.4vw,56px);line-height:1.08}}
