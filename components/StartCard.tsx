@@ -6,6 +6,8 @@
 //   "whole" - one glowing card around everything (logo, title, the three rows and the button)
 //   "inner" - logo and title on the page, a glowing card around only the three rows, button below
 
+import Link from "next/link";
+
 export const START_VARIANT: "whole" | "inner" = "inner";
 
 const ICON = "h-5 w-5";
@@ -44,8 +46,13 @@ const CARD = "rounded-[22px] border border-border-soft bg-panel";
 const CARD_GLOW = { boxShadow: "0 0 90px 10px rgba(52,211,153,0.22)" };
 
 function Logo() {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/images/egohlift-logo.svg" alt="EGOHLIFT COACHING" className="mx-auto h-14 sm:h-16 w-auto" />;
+  // The logo is a link back to the landing page.
+  return (
+    <Link href="/landing" className="inline-block" aria-label="EGOHLIFT COACHING - back to the home page">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/egohlift-logo.svg" alt="EGOHLIFT COACHING" className="mx-auto h-14 sm:h-16 w-auto" />
+    </Link>
+  );
 }
 
 function Headline() {
