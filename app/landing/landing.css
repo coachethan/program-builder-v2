@@ -222,5 +222,41 @@ details[open]>summary .chev{transform:rotate(180deg)}
 @media(max-width:819px){
   /* two lines on any phone: "Build and live" / "the best version of you", as large as will fit */
   .lp .hero{padding-left:12px;padding-right:12px}
-  .lp h1{font-size:min(56px,calc((100vw - 24px) / 11.2));line-height:1.1;letter-spacing:-0.01em;white-space:nowrap}
+  .lp h1{font-size:min(56px,calc((100vw - 24px) / 10.2));line-height:1.1;letter-spacing:-0.01em;white-space:nowrap}
 }
+
+
+/* round 10: hero title, brighter subtext, header bar, and the coaching photos behind the hero */
+.lp h1 .l1{font-size:.84em;font-weight:700}
+.lp h1 .l2{font-size:1.06em;font-weight:800}
+.lp .cap{color:#e2e6eb;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.mbr3{display:inline}@media(min-width:900px){.mbr3{display:none}}
+.hd{background:#0b0e14!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.herobg{position:absolute;inset:0;z-index:-1}
+.herobg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,20,.62) 0%,rgba(11,14,20,.50) 35%,rgba(11,14,20,.82) 82%,#0b0e14 100%)}
+.herobg .stage{position:absolute;top:0;bottom:0;left:0;width:100%}
+.herobg i{position:absolute;top:0;bottom:0;background-repeat:no-repeat}
+.herobg .hb1,.herobg .hb3{display:none}
+.herobg .hb2{left:0;right:0;background-image:url(/images/hero/c3.jpg);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 90%);mask-image:linear-gradient(180deg,#000 60%,transparent 90%)}
+@media(min-width:820px){
+  .herobg .stage{display:grid;grid-template-columns:repeat(3,1fr)}
+  .herobg i{position:relative;top:auto;bottom:auto;height:100%;left:auto;right:auto;width:auto;display:block}
+  /* left: the video's left edge cuts the client's head in half */
+  .herobg .hb1{background-image:url(/images/hero/left.jpg);background-size:830px auto;background-position:calc(50vw - 801px) -373px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%)}
+  /* centre: both faces and hands above the video */
+  .herobg .hb2{background-image:url(/images/hero/c4.jpg);background-size:900px auto;background-position:calc(16.667vw - 353px) -542px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
+  /* right: enlarged; the column starts at the pulldown left hand and ends at the coach's shoe; the bar sits by the word "you" */
+  .herobg .hb3{display:block;background-image:url(/images/hero/c3.jpg);background-size:47.43vw auto;background-position:-8.85vw calc(163px - 26.26vw);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%)}
+  .herobg .hb1{display:block}
+}
+/* phone: photo 3, zoomed so the singlet person is cut off, eyes between the title and the subtext */
+@media(max-width:819px){
+.hero.hm1 .hb2{background-size:113.4vw auto;background-position:0.0vw -38.2vw}
+.hero.hm2 .hb2{background-size:123.7vw auto;background-position:-6.9vw -45.0vw}
+.hero.hm3 .hb2{background-size:164.9vw auto;background-position:-42.5vw -72.5vw}
+}
+
+
+/*NARROW*/
+@media(min-width:820px) and (max-width:1499px){.herobg .hb3{background-size:57.79vw auto;background-position:-16.96vw calc(232px - 37.38vw)}}

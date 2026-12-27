@@ -12,6 +12,10 @@ export const LINKS = {
   tally: "vXY1bv", // Tally form ID (the short code at the end of your Tally form link, e.g. wA1b2C)
 };
 
+// Which coaching photos sit in the centre and right columns behind the hero (laptop). 1 = centre uses
+// c2.jpg and right uses c3.jpg; 2 = swapped. Preview either with ?hero=1 or ?hero=2 on the page address.
+export const HERO_MOBILE: 1 | 2 | 3 | 4 = 3; // phone: which photo (1 arm-wrestle, 2 spotting at the green machine, 3 lat pulldown, 4 lat pulldown with the black ekko shirt). Preview with ?hm=1..4
+
 export const RESULT_CLIENTS = 5; // before/after pairs (5 clients = 10 photos)
 export const MESSAGE_COUNT = 10; // client message screenshots
 export const SIDE_PHOTOS = 4; // photos in the chapter 6 stacked deck (images/side/side-01.jpg ...)

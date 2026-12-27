@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, MouseEvent } from "react";
 import "./landing.css";
-import { LINKS, RESULT_CLIENTS, MESSAGE_COUNT, SIDE_PHOTOS, NAV, FEATURES, STEPS, STEP1_V2, INCLUDED, TEAM_INCLUDED, PROGRAM_STEPS, SIDE_EFFECTS, FAQ } from "../../lib/landingContent";
+import { LINKS, RESULT_CLIENTS, MESSAGE_COUNT, SIDE_PHOTOS, HERO_MOBILE, NAV, FEATURES, STEPS, STEP1_V2, INCLUDED, TEAM_INCLUDED, PROGRAM_STEPS, SIDE_EFFECTS, FAQ } from "../../lib/landingContent";
 
 const ICONS: Record<string, string[]> = {
   phone: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"],
@@ -222,12 +222,16 @@ function Body({ a }: { a: string[] }) {
 }
 
 export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
+  const [hm, setHm] = useState<number>(HERO_MOBILE);
   const steps = version === 2 ? [STEP1_V2, ...STEPS.slice(1)] : STEPS;
   const faqs = FAQ.filter((f) => version === 1 || !f.v1Only);
   const [menu, setMenu] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
+    const qs = new URLSearchParams(window.location.search);
+    const b = Number(qs.get("hm"));
+    if (b >= 1 && b <= 4) setHm(b);
     if (LINKS.tally) {
       // Tally's standard embed loader
       const w = "https://tally.so/widgets/embed.js";
@@ -270,9 +274,11 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
       </header>
 
       {/* CHAPTER 1: HERO */}
-      <section id="ch1" className="hero"><div className="in">
-        <h1>Build and live<br />the <span className="g">best version of you</span></h1>
-        <p className="cap">Personal coaching built around your goals and lifestyle - equipping you with<br className="dbr" /> the tools to keep making progress for life</p>
+      <section id="ch1" className={"hero hm" + hm}>
+        <div className="herobg" aria-hidden="true"><div className="stage"><i className="hb1" /><i className="hb2" /><i className="hb3" /></div></div>
+        <div className="in">
+        <h1><span className="l1">Build and live the</span><br /><span className="l2 g">best version of you</span></h1>
+        <p className="cap">Personal coaching built around your goals and lifestyle — giving you the tools<br className="dbr" /> to continue making progress for life</p>
         <details className="g1">
           <summary><I n="shield" s={16} /> 60-DAY MONEY-BACK GUARANTEE <span className="chev">⌄</span></summary>
           <p>Progress in 60 days, or it’s 100% of your money back.</p>
@@ -301,7 +307,7 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
       <section id="ch2"><div className="in">
         <p className="tag">PROOF IN RESULTS</p>
         <h2>Client Transformations</h2>
-        <p className="sub">Real lives. Real impact. Real transformations.</p>
+        <p className="sub">Real lives. Real transformations. Real impact.</p>
         <Results />
         <Messages />
       </div></section>
@@ -310,7 +316,7 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
       <section id="ch3"><div className="in">
         <p className="tag">WHAT YOU GET</p>
         <h2>Everything you need to transform</h2>
-        <p className="sub">Training you look forward to. Meals you enjoy. Structure that fits your life, your schedule.<br className="dbr" /> Life-long habits, long term results.</p>
+        <p className="sub">Training you look forward to. Meals you enjoy.<br className="mbr3" /> Structure that fits your life, your schedule.<br /> Life-long habits, long term results.</p>
         <div className="grid g3">
           {FEATURES.map((f) => (
             <div className="cx" key={f.t}>
