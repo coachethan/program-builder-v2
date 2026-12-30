@@ -1,157 +1,55 @@
-import Link from "next/link";
-import BrandLogo from "@/components/BrandLogo";
-import { generateProgram, getRIR, Exercise } from "@/lib/programGenerator";
-import exercisesRaw from "@/lib/exercises.json";
+import type { Metadata } from "next";
 
-const exercises = exercisesRaw as unknown as Exercise[];
+export const metadata: Metadata = {
+  title: "EGOHLIFT COACHING",
+  robots: { index: false, follow: false },
+};
 
-export default function LandingPage() {
-  const sample = generateProgram(3, ["chest"], exercises);
-  const previewWeeks = [1, 3, 6, 8];
-
+export default function Home() {
   return (
-    <main className="hero-glow min-h-screen">
-      <nav className="flex items-center justify-between px-6 py-5 max-w-6xl mx-auto">
-        <BrandLogo />
-        <Link
-          href="/build"
-          className="rounded-control bg-emerald-fill text-white font-semibold text-sm px-4 py-2 hover:brightness-110 transition"
-        >
-          Build free
-        </Link>
-      </nav>
-
-      <div className="max-w-6xl mx-auto px-6 pb-20 pt-8 grid lg:grid-cols-2 gap-14 items-center">
-        <div>
-          <div className="inline-flex items-center gap-2 mb-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-bright" />
-            <span className="text-xs tracking-wider uppercase text-muted">
-              Free forever &middot; no account &middot; no paywall
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-ink leading-[1.1] mb-6 tracking-tight">
-            Set by the rules.
-            <br />
-            Not by an algorithm&rsquo;s mood.
-          </h1>
-
-          <p className="text-ink-2 text-base leading-relaxed mb-8 max-w-md">
-            Choose your training days and up to two priority muscles. Get a complete 8-week
-            hypertrophy program from a fixed exercise database and rule set &mdash; the same
-            output every time, nothing improvised.
-          </p>
-
-          <div className="flex flex-wrap gap-3 mb-8">
-            <Link
-              href="/build"
-              className="rounded-control bg-emerald-fill text-white font-semibold px-6 py-3.5 hover:brightness-110 transition"
-            >
-              Build my program &rarr;
-            </Link>
-            <a
-              href="#how"
-              className="rounded-control border border-border text-ink font-semibold px-6 py-3.5 hover:border-muted transition"
-            >
-              See how it works
-            </a>
-          </div>
-
-          <p className="text-sm text-muted mb-6">Two questions, about 30 seconds.</p>
-
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-2">
-            <li className="flex items-center gap-1.5">
-              <span className="text-emerald-bright">&#10003;</span> Fixed rule engine
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="text-emerald-bright">&#10003;</span> 8-week RIR progression
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="text-emerald-bright">&#10003;</span> Swap any exercise
-            </li>
-          </ul>
-        </div>
-
-        <div className="rounded-card overflow-hidden border border-border-soft shadow-2xl">
-          <div className="bg-panel px-5 py-4 flex items-center justify-between border-b border-border-soft">
-            <div className="flex items-center gap-2.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/egohlift-icon.svg" alt="" className="h-6 w-auto" />
-              <span className="text-ink text-sm font-semibold">Program preview</span>
-            </div>
-            <span className="flex items-center gap-1.5 text-xs text-emerald-bright">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-bright" /> Live sample
-            </span>
-          </div>
-
-          <div className="bg-white p-5">
-            <p className="text-[11px] tracking-wider uppercase text-gray-400 font-semibold mb-1">
-              3-day &middot; Full Body &middot; Chest priority
-            </p>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-gray-900 font-bold text-xl">Full Body A</h2>
-              <span className="text-xs bg-gray-100 text-gray-600 rounded-full px-2.5 py-1">
-                {sample.workouts["Full Body A"].length} exercises
-              </span>
-            </div>
-
-            <div className="space-y-3 mb-5">
-              {sample.workouts["Full Body A"].slice(0, 3).map((ex, i) => (
-                <div key={ex.exerciseId} className="flex items-center gap-3">
-                  <span className="text-gray-400 text-xs font-semibold tabular-nums w-4">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-gray-900 text-sm font-semibold">{ex.exerciseName}</p>
-                    <p className="text-gray-500 text-xs">
-                      {ex.sets} sets &middot; {ex.repMin}&ndash;{ex.repMax} reps
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-gray-100 pt-4 grid grid-cols-4 gap-2">
-              {previewWeeks.map((w) => {
-                const rir = getRIR(w);
-                const isZero = rir === "0";
-                return (
-                  <div key={w}>
-                    <p className="text-[10px] tracking-wider uppercase text-gray-400 font-semibold mb-0.5">
-                      Week {w}
-                    </p>
-                    <p className={"text-sm font-bold " + (isZero ? "text-amber" : "text-gray-900")}>
-                      RIR {rir}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="how" className="border-t border-border-soft">
-        <div className="max-w-6xl mx-auto px-6 py-10 grid sm:grid-cols-3 gap-8">
-          <div>
-            <p className="font-semibold text-ink mb-1">No invented exercises</p>
-            <p className="text-sm text-muted leading-relaxed">
-              If the database doesn&rsquo;t have it, the program doesn&rsquo;t include it.
-            </p>
-          </div>
-          <div>
-            <p className="font-semibold text-ink mb-1">Deterministic, every time</p>
-            <p className="text-sm text-muted leading-relaxed">
-              Same inputs, same output &mdash; the rules decide, not a model&rsquo;s guess.
-            </p>
-          </div>
-          <div>
-            <p className="font-semibold text-ink mb-1">Swap what doesn&rsquo;t fit</p>
-            <p className="text-sm text-muted leading-relaxed">
-              Every exercise can be replaced with an approved equivalent, in place.
-            </p>
-          </div>
-        </div>
+    <main
+      style={{
+        minHeight: "100svh",
+        background: "#0b0e14",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 28,
+        padding: 24,
+      }}
+    >
+      <style>{`
+        @keyframes eh-load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+        @keyframes eh-glow{0%,100%{opacity:.55}50%{opacity:1}}
+      `}</style>
+      <img
+        src="/images/egohlift-logo.svg"
+        alt="EGOHLIFT COACHING"
+        style={{
+          width: "min(300px, 72vw)",
+          height: "auto",
+          animation: "eh-glow 2.4s ease-in-out infinite",
+        }}
+      />
+      <div
+        style={{
+          width: "min(220px, 56vw)",
+          height: 4,
+          borderRadius: 4,
+          background: "#1c222c",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            width: "40%",
+            height: "100%",
+            borderRadius: 4,
+            background: "#22c58b",
+            animation: "eh-load 1.6s ease-in-out infinite",
+          }}
+        />
       </div>
     </main>
   );
