@@ -51,3 +51,8 @@
 .fp .lb button{z-index:5;position:absolute;background:#1b2029;color:#fff;border:1px solid var(--line);border-radius:99px;width:42px;height:42px;font-size:22px;cursor:pointer}
 .fp .lb .x{top:14px;right:14px}.fp .lb .p{bottom:18px;left:calc(50% + 6px)}.fp .lb .m{bottom:18px;right:calc(50% + 6px)}
 .fp .lb .tip{z-index:5;position:absolute;top:20px;left:16px;font-size:12px;color:var(--mut)}
+/* phones only: thank-you page starts near the top and the photo grows to use the free height */
+@media(max-width:699px){
+  .fp .pg.th{justify-content:flex-start;padding-top:24px;padding-bottom:24px}
+  .fp .cakebox{height:clamp(300px,calc(100svh - 316px),560px)}
+}

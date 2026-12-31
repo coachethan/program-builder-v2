@@ -112,6 +112,17 @@ function StartButton({ onStart }: { onStart: () => void }) {
   );
 }
 
+
+function LegalLinks() {
+  return (
+    <p className="mt-8 text-xs text-muted">
+      <a href="/privacy" className="underline underline-offset-4 hover:text-emerald-bright">Privacy Policy</a>
+      <span aria-hidden="true">{" \u00b7 "}</span>
+      <a href="/terms" className="underline underline-offset-4 hover:text-emerald-bright">Terms of Service</a>
+    </p>
+  );
+}
+
 export default function StartCard({ onStart, variant = START_VARIANT }: { onStart: () => void; variant?: "whole" | "inner" }) {
   if (variant === "inner") {
     return (
@@ -129,6 +140,7 @@ export default function StartCard({ onStart, variant = START_VARIANT }: { onStar
         <div className="mt-8">
           <StartButton onStart={onStart} />
         </div>
+        <LegalLinks />
       </div>
     );
   }
@@ -146,6 +158,7 @@ export default function StartCard({ onStart, variant = START_VARIANT }: { onStar
         <div className="mt-8">
           <StartButton onStart={onStart} />
         </div>
+        <LegalLinks />
       </div>
     </div>
   );
