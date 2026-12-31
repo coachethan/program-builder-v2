@@ -74,8 +74,9 @@ html{scroll-behavior:smooth}
 .dots i.on{width:26px;background:var(--g)}
 .mq{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;cursor:grab;margin:40px -20px 0;padding:0 20px;user-select:none}
 .mq:active{cursor:grabbing}
-.mi{flex:none;width:190px;height:340px}
-.mi img{object-fit:contain;-webkit-user-drag:none}
+.mi{flex:none;height:340px;min-width:190px;position:relative}
+.mi img{height:100%;width:auto;display:block;-webkit-user-drag:none}
+@media(min-width:820px){.mi{height:420px}}
 
 /* cards (chapters 3 and 4) */
 .grid{display:grid;gap:14px;margin-top:32px}
@@ -147,9 +148,11 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .trk{cursor:grab}
 .trk.drg{scroll-snap-type:none;cursor:grabbing}
 .ph,.mi{user-select:none}
-.mi{height:320px;min-width:180px}
+.mi{--mh:320px;height:var(--mh);min-width:180px}
+@media(min-width:820px){.mi{--mh:420px}}
 .mi span{position:absolute}
-.mi img{position:relative;inset:auto;display:block;width:auto;height:auto;max-width:440px;max-height:320px;object-fit:contain;border-radius:10px}
+.mi img{position:relative;inset:auto;display:block;width:auto;height:auto;max-width:92vw;max-height:var(--mh);object-fit:contain;border-radius:10px}
+@media(min-width:820px){.mi img{height:var(--mh);max-width:none}}
 .cx .ld{color:#e5e7eb;margin-bottom:8px;font-size:15px}
 .inc{width:100%;margin:6px 0 22px;text-align:left}
 .inc summary{cursor:pointer;list-style:none;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.1em;color:var(--g)}
@@ -168,9 +171,8 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .lp h1{font-size:clamp(27px,7.2vw,64px)}
 .video{max-width:680px}
 .mi{width:auto;flex:none}
-.mi img{max-width:min(440px,78vw)}
 .mi{background:none;border:0;min-width:0}
-.mi span{position:static;width:180px;height:320px;border:1px dashed #374151;background:#1a1f2b;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.mi span{position:static;width:180px;height:var(--mh);border:1px dashed #374151;background:#1a1f2b;border-radius:10px;display:flex;align-items:center;justify-content:center}
 .lp .gl{color:var(--g)}
 .lp .mt2{margin-top:56px}
 .mbr{display:inline}

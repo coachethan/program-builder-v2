@@ -136,7 +136,7 @@ function Messages({ n = MESSAGE_COUNT }: { n?: number }) {
       last = t;
       const half = el.scrollWidth / 2;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft;
-      if (!hold.current) pos += dt * 0.03;
+      if (!hold.current) pos += dt * 0.036;
       let wrapped = false;
       if (half > el.clientWidth) {
         if (pos >= half) { pos -= half; wrapped = true; }
@@ -164,8 +164,8 @@ function Messages({ n = MESSAGE_COUNT }: { n?: number }) {
           <div className="mi" key={`${r}-${i}`}>
             <span>Message</span>
             <img src={`/images/messages/message-${p2(i + 1)}.jpg`} alt="" draggable={false}
-              ref={(el) => { if (el && el.complete && el.naturalWidth) (el.previousElementSibling as HTMLElement).style.display = "none"; }}
-              onLoad={(e) => ((e.currentTarget.previousElementSibling as HTMLElement).style.display = "none")}
+              ref={(el) => { if (el && el.complete && el.naturalWidth) { (el.previousElementSibling as HTMLElement).style.display = "none"; (el.parentElement as HTMLElement).style.minWidth = "0"; } }}
+              onLoad={(e) => { (e.currentTarget.previousElementSibling as HTMLElement).style.display = "none"; (e.currentTarget.parentElement as HTMLElement).style.minWidth = "0"; }}
               onError={(e) => (e.currentTarget.style.display = "none")} />
           </div>
         ))
