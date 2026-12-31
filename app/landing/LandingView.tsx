@@ -163,7 +163,7 @@ function Messages({ n = MESSAGE_COUNT }: { n?: number }) {
         Array.from({ length: n }, (_, i) => (
           <div className="mi" key={`${r}-${i}`}>
             <span>Message</span>
-            <img src={`/images/messages/message-${p2(i + 1)}.jpg`} alt="" draggable={false}
+            <img src={`/images/messages/message-${p2(i + 1)}.jpg`} alt="" draggable={false} decoding="async"
               ref={(el) => { if (el && el.complete && el.naturalWidth) { (el.previousElementSibling as HTMLElement).style.display = "none"; (el.parentElement as HTMLElement).style.minWidth = "0"; } }}
               onLoad={(e) => { (e.currentTarget.previousElementSibling as HTMLElement).style.display = "none"; (e.currentTarget.parentElement as HTMLElement).style.minWidth = "0"; }}
               onError={(e) => (e.currentTarget.style.display = "none")} />
@@ -322,7 +322,7 @@ export default function Landing({ version = 1, scaled = false, counts }: { versi
       <section id="ch3"><div className="in">
         <p className="tag">WHAT YOU GET</p>
         <h2>Everything you need to transform</h2>
-        <p className="sub">Training you look forward to. Meals you enjoy.<br className="mbr3" /> Structure that fits your life, your schedule.<br /> Life-long habits, long term results.</p>
+        <p className="sub bal">From a coach who’s lived through the BS (so you don’t have to) No extreme diets, crazy bulks, or program-hopping. Just easy, life-long <span className="nw">habits&nbsp;—&nbsp;training/meals</span> you look forward to, structure that fits your life, your schedule. Get in shape, simply.</p>
         <div className="grid g3">
           {FEATURES.map((f) => (
             <div className="cx" key={f.t}>

@@ -285,3 +285,10 @@ details[open]>summary .chev{transform:rotate(180deg)}
 
 /* chapter 2 cards: no client heading, just the two photos side by side */
 .cd .pair{margin-top:0}
+
+
+.dbr3{display:none}
+@media(min-width:820px){.dbr3{display:inline}}
+.nw{white-space:nowrap}
+#ch3 .sub.bal{text-wrap:balance}
+@media(min-width:820px){#ch3 .sub.bal{max-width:720px}}
