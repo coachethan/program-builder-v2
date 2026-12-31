@@ -136,7 +136,7 @@ function Messages({ n = MESSAGE_COUNT }: { n?: number }) {
       last = t;
       const half = el.scrollWidth / 2;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft;
-      if (!hold.current) pos += dt * 0.036;
+      if (!hold.current) pos += dt * 0.046;
       let wrapped = false;
       if (half > el.clientWidth) {
         if (pos >= half) { pos -= half; wrapped = true; }

@@ -172,6 +172,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .video{max-width:680px}
 .mi{width:auto;flex:none}
 .mi{background:none;border:0;min-width:0}
+.mi img{background:none;clip-path:inset(2px round 8px)}
 .mi span{position:static;width:180px;height:var(--mh);border:1px dashed #374151;background:#1a1f2b;border-radius:10px;display:flex;align-items:center;justify-content:center}
 .lp .gl{color:var(--g)}
 .lp .mt2{margin-top:56px}
