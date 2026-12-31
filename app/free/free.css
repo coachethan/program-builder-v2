@@ -1,0 +1,52 @@
+.fp{--bg:#0b0e14;--panel:#141821;--line:#2a2f3a;--ink:#f1f3f7;--mut:#9ca3af;--g:#34d399;--gb:#059669;min-height:100svh;background:var(--bg);color:var(--ink);line-height:1.5;display:flex;flex-direction:column;align-items:center}
+.fp *{box-sizing:border-box}
+.fp .pg{width:100%;padding:26px 18px 36px;display:flex;flex-direction:column;align-items:center}
+.fp a.lg{display:block}
+.fp .logo{height:42px;width:auto;display:block;margin:0 auto}
+.fp .pg>a.lg:first-child .logo{margin:0 auto 64px}
+.fp .pg>.ty+a.lg .logo{margin:34px auto 0}
+.fp .card{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:0 0 90px 6px rgba(52,211,153,.16)}
+.fp .chip{display:inline-block;border:1px solid var(--g);color:var(--g);border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 12px}
+.fp .card h3{font-size:32px;line-height:1.08;margin:12px 0 6px;font-weight:800}
+.fp .card h3 span{color:var(--g)}
+.fp .sub2{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+.fp label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#d5d9df;margin:12px 0 6px}
+.fp input[type=text],.fp input[type=email]{width:100%;background:#1b2029;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:13px 14px}
+.fp input::placeholder{color:#6b7380}
+.fp input:focus{outline:2px solid var(--g);outline-offset:1px}
+.fp input.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fp .err{color:#fca5a5;font-size:13px;margin:12px 0 0}
+.fp .btn{width:100%;margin-top:18px;background:var(--gb);color:#fff;border:0;border-radius:12px;font:800 17px Inter,system-ui,sans-serif;padding:15px;cursor:pointer}
+.fp .btn:disabled{opacity:.7;cursor:wait}
+.fp .fine{color:var(--mut);font-size:12px;text-align:center;margin:10px 0 0}
+.fp .two{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%;max-width:560px}
+.fp .imgs{display:block;position:relative;width:100%;max-width:560px;aspect-ratio:1/.7;margin:0 auto}
+.fp .prev{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.65);cursor:zoom-in;padding:0}
+.fp .prev img{display:block;width:100%;height:auto}
+.fp .imgs .a{position:absolute;left:5%;top:14%;width:62%;transform:rotate(-2.5deg);z-index:1}
+.fp .imgs .b{position:absolute;right:5%;top:0;width:34%;transform:rotate(2deg);z-index:2;border-radius:14px}
+.fp .ty{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:880px;width:100%}
+.fp .cakebox{position:relative;height:340px;aspect-ratio:1262/2576;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 70px 4px rgba(52,211,153,.14)}
+.fp .cakebox img{display:block;height:100%;width:100%;object-fit:cover}
+.fp .tick{position:absolute;left:50%;top:78%;width:71%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(5,150,105,.9);border:5px solid var(--g);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(52,211,153,.45)}
+.fp .tick svg{width:56%;height:56%}
+.fp .ty h3{font-size:30px;line-height:1.12;margin:0;font-weight:800}
+.fp .ty h3 span{display:block;color:var(--g);white-space:nowrap;font-size:.8em;margin-top:4px}
+.fp .ty p{margin:14px 0 0;font-size:17px;color:#d5d9df}
+.fp .ty p b{display:block;font-size:20px;color:var(--ink);margin-top:2px}
+.fp .mbr{display:inline}
+@media(min-width:700px){
+  .fp .pg{padding:34px 30px 42px}
+  .fp .logo{height:52px}
+  .fp .pg>a.lg:first-child .logo{margin-bottom:84px}
+  .fp .card h3{font-size:40px}
+  .fp .ty{flex-direction:row;gap:56px;text-align:left;justify-content:center}
+  .fp .cakebox{height:500px}
+  .fp .ty h3{font-size:40px}
+  .fp .mbr{display:none}
+}
+.fp .lb{position:fixed;inset:0;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center;z-index:99;touch-action:none}
+.fp .lb img{max-width:96vw;max-height:92vh;transform-origin:center;user-select:none;-webkit-user-drag:none;cursor:grab}
+.fp .lb button{z-index:5;position:absolute;background:#1b2029;color:#fff;border:1px solid var(--line);border-radius:99px;width:42px;height:42px;font-size:22px;cursor:pointer}
+.fp .lb .x{top:14px;right:14px}.fp .lb .p{bottom:18px;left:calc(50% + 6px)}.fp .lb .m{bottom:18px;right:calc(50% + 6px)}
+.fp .lb .tip{z-index:5;position:absolute;top:20px;left:16px;font-size:12px;color:var(--mut)}

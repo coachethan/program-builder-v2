@@ -44,6 +44,17 @@ export default function PrivacyPage() {
         </p>
       </Section>
 
+      <Section heading="If you ask for the builder by email">
+        <p>
+          On the sign-up page you can give us your first name and email address so we can send you
+          the link to the program builder. We store them in MailerLite, the email service we use to
+          send that message and, from time to time, coaching tips and updates from {BRAND_NAME}.
+          Every email has an unsubscribe link, and you can also ask us to delete your details at any
+          time by emailing us. We do not sell your email address or share it with anyone other than
+          MailerLite, who handle it for us.
+        </p>
+      </Section>
+
       <Section heading="Information stored on your device">
         <p>
           If you sign in with Google, we set cookies in your browser to keep you signed in for up to
@@ -59,7 +70,8 @@ export default function PrivacyPage() {
 
       <Section heading="Hosting and logs">
         <p>
-          The site is hosted by Vercel. Like most hosts, Vercel may record technical details of each
+          The site is hosted by Vercel, and our web address is managed through Cloudflare. Like most
+          hosts, Vercel may record technical details of each
           visit, such as IP address, browser type and time of the request, to run and secure the
           service. We do not use this information to track you across other sites.
         </p>

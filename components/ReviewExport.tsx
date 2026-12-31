@@ -60,7 +60,8 @@ const SAMPLE_VARIANT: "placeholder" | "real" = "placeholder";
 // to click through Google's permission screen. Change these two lines to change the note.
 const EXPORT_NOTE_LINES = [
   "*Tracker saves to Google Drive, opens in Google Sheets.",
-  "Tap Continue, and tick the box if prompted."
+  "Tap Continue, and tick the box if prompted.",
+  "If Sheets shows a yellow bar, tap Allow access to show the logo."
 ];
 
 export default function ReviewExport({ program, workouts, onBack, autoExport }: ReviewExportProps) {
