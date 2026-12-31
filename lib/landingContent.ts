@@ -2,10 +2,11 @@
 // Open it in Notepad, change the text between the quote marks, save, then commit and push.
 
 export const LINKS = {
-  builder: "/build", // free program builder page (change to "/free" later)
+  builder: "/free", // free program builder sign-up page
   instagram: "https://www.instagram.com/_imethan/",
   tiktok: "https://www.tiktok.com/@coach_ethan_",
-  video: "", // YouTube embed link, e.g. https://www.youtube.com/embed/XXXXXXXXXXX
+  video: "", // intro video: a Cloudflare Stream / YouTube embed link, or a direct .mp4 link
+  videoPoster: "", // optional: link to a still picture shown before the video plays (only used for .mp4 links)
   stripe: "", // Stripe payment link for 1:1 coaching
   program: "", // Stripe payment link for the $75 Custom Program Template
   team: "", // Stripe payment page for Online Training Teams (3, 4 or 5 day split)
@@ -15,6 +16,8 @@ export const LINKS = {
 // Which coaching photos sit in the centre and right columns behind the hero (laptop). 1 = centre uses
 // c2.jpg and right uses c3.jpg; 2 = swapped. Preview either with ?hero=1 or ?hero=2 on the page address.
 export const HERO_MOBILE: 1 | 2 | 3 | 4 = 3; // phone: which photo (1 arm-wrestle, 2 spotting at the green machine, 3 lat pulldown, 4 lat pulldown with the black ekko shirt). Preview with ?hm=1..4
+
+export const HERO_FIT: 0 | 1 = 1; // phone: 1 = tighten the hero on short phones so the buttons fit the first screen, 0 = off. Preview with ?hf=0 or ?hf=1
 
 export const RESULT_CLIENTS = 5; // before/after pairs (5 clients = 10 photos)
 export const MESSAGE_COUNT = 10; // client message screenshots

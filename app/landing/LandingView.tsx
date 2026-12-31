@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, MouseEvent } from "react";
 import "./landing.css";
-import { LINKS, RESULT_CLIENTS, MESSAGE_COUNT, SIDE_PHOTOS, HERO_MOBILE, NAV, FEATURES, STEPS, STEP1_V2, INCLUDED, TEAM_INCLUDED, PROGRAM_STEPS, SIDE_EFFECTS, FAQ } from "../../lib/landingContent";
+import { LINKS, RESULT_CLIENTS, MESSAGE_COUNT, SIDE_PHOTOS, HERO_MOBILE, HERO_FIT, NAV, FEATURES, STEPS, STEP1_V2, INCLUDED, TEAM_INCLUDED, PROGRAM_STEPS, SIDE_EFFECTS, FAQ } from "../../lib/landingContent";
 
 const ICONS: Record<string, string[]> = {
   phone: ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"],
@@ -223,6 +223,7 @@ function Body({ a }: { a: string[] }) {
 
 export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
   const [hm, setHm] = useState<number>(HERO_MOBILE);
+  const [hf, setHf] = useState<number>(HERO_FIT);
   const steps = version === 2 ? [STEP1_V2, ...STEPS.slice(1)] : STEPS;
   const faqs = FAQ.filter((f) => version === 1 || !f.v1Only);
   const [menu, setMenu] = useState(false);
@@ -232,6 +233,8 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
     const qs = new URLSearchParams(window.location.search);
     const b = Number(qs.get("hm"));
     if (b >= 1 && b <= 4) setHm(b);
+    const f = qs.get("hf");
+    if (f === "0" || f === "1") setHf(Number(f));
     if (LINKS.tally) {
       // Tally's standard embed loader
       const w = "https://tally.so/widgets/embed.js";
@@ -274,7 +277,7 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
       </header>
 
       {/* CHAPTER 1: HERO */}
-      <section id="ch1" className={"hero hm" + hm}>
+      <section id="ch1" className={"hero hm" + hm + " hf" + hf}>
         <div className="herobg" aria-hidden="true"><div className="stage"><i className="hb1" /><i className="hb2" /><i className="hb3" /></div></div>
         <div className="in">
         <h1><span className="l1">Build and live the</span><br /><span className="l2 g">best version of you</span></h1>
@@ -286,7 +289,9 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
         </details>
         <div className="video">
           {LINKS.video
-            ? <iframe src={LINKS.video} title="Intro video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+            ? (/\.(mp4|webm|mov)(\?.*)?$/i.test(LINKS.video)
+              ? <video src={LINKS.video} controls playsInline preload="metadata" poster={LINKS.videoPoster || undefined} />
+              : <iframe src={LINKS.video} title="Intro video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />)
             : <i className="play" />}
         </div>
         <div className="btns">

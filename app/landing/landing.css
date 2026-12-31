@@ -240,15 +240,12 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .herobg .hb1,.herobg .hb3{display:none}
 .herobg .hb2{left:0;right:0;background-image:url(/images/hero/c3.jpg);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 90%);mask-image:linear-gradient(180deg,#000 60%,transparent 90%)}
 @media(min-width:820px){
-  .herobg .stage{display:grid;grid-template-columns:repeat(3,1fr)}
+  /* fixed 1280px stage, centred: the photos never stretch on big screens; the edges fade into the page colour */
+  .herobg .stage{left:50%;width:1280px;margin-left:-640px;display:grid;grid-template-columns:repeat(3,1fr);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
   .herobg i{position:relative;top:auto;bottom:auto;height:100%;left:auto;right:auto;width:auto;display:block}
-  /* left: the video's left edge cuts the client's head in half */
-  .herobg .hb1{background-image:url(/images/hero/left.jpg);background-size:830px auto;background-position:calc(50vw - 801px) -373px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%)}
-  /* centre: both faces and hands above the video */
-  .herobg .hb2{background-image:url(/images/hero/c4.jpg);background-size:900px auto;background-position:calc(16.667vw - 353px) -542px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
-  /* right: enlarged; the column starts at the pulldown left hand and ends at the coach's shoe; the bar sits by the word "you" */
-  .herobg .hb3{display:block;background-image:url(/images/hero/c3.jpg);background-size:47.43vw auto;background-position:-8.85vw calc(163px - 26.26vw);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%)}
-  .herobg .hb1{display:block}
+  .herobg .hb1{display:block;background-image:url(/images/hero/left.jpg);background-size:830px auto;background-position:-161px -373px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%)}
+  .herobg .hb2{display:block;background-image:url(/images/hero/c4.jpg);background-size:900px auto;background-position:-140px -542px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
+  .herobg .hb3{display:block;background-image:url(/images/hero/c3.jpg);background-size:740px auto;background-position:-217px -246px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%)}
 }
 /* phone: photo 3, zoomed so the singlet person is cut off, eyes between the title and the subtext */
 @media(max-width:819px){
@@ -258,5 +255,17 @@ details[open]>summary .chev{transform:rotate(180deg)}
 }
 
 
-/*NARROW*/
-@media(min-width:820px) and (max-width:1499px){.herobg .hb3{background-size:57.79vw auto;background-position:-16.96vw calc(232px - 37.38vw)}}
+
+/* phone: bottom of the photo fades out earlier so the buttons stay readable */
+@media(max-width:819px){
+  .hero.hm3 .hb2{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 77px - 150px),transparent calc(100% - 77px));mask-image:linear-gradient(180deg,#000 calc(100% - 77px - 150px),transparent calc(100% - 77px))}
+  /* fit option 1: on short phones the hero tightens up so the three buttons stay on the first screen */
+  .hero.hf1{--d:calc(713px - 0.5625*(402px - 100vw) - 100svh + 12px);--r:max(0px,calc(var(--d) - 50px));padding-top:clamp(6px,calc(56px - var(--d)),56px)!important}
+  .hero.hf1 .video{margin-top:max(10px,calc(24px - var(--r)*.30));margin-bottom:max(10px,calc(24px - var(--r)*.30))}
+  .hero.hf1 .g1{margin-top:max(8px,calc(18px - var(--r)*.20))}
+  .hero.hf1 .stats{margin-top:max(12px,calc(30px - var(--r)*.30))}
+  .hero.hf1 .cap{margin-top:max(8px,calc(16px - var(--r)*.15))!important}
+}
+.cap{text-wrap:balance}
+.dbr{display:none}@media(min-width:900px){.dbr{display:inline}}
+.video video{width:100%;height:100%;object-fit:cover;background:#000;display:block}
