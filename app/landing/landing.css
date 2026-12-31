@@ -277,3 +277,6 @@ details[open]>summary .chev{transform:rotate(180deg)}
   .hero.hs .hb2{background-size:cover;background-position:50% 78%}
   .hero.hs .hb3{background-size:cover;background-position:50% 43%}
 }
+
+/* chapter 2 cards: no client heading, just the two photos side by side */
+.cd .pair{margin-top:0}

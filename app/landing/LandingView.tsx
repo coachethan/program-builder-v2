@@ -45,10 +45,10 @@ const Ph = ({ src, label }: { src: string; label: string }) => (
   <div className="ph"><span>{label}</span><img src={src} alt="" loading="lazy" draggable={false} onError={(e) => (e.currentTarget.style.display = "none")} /></div>
 );
 
-function Results() {
+function Results({ n = RESULT_CLIENTS }: { n?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [a, setA] = useState(0);
-  const N = RESULT_CLIENTS;
+  const N = n;
   const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const step = () => {
     const k = ref.current!.children;
@@ -105,10 +105,9 @@ function Results() {
           const i = k % N;
           return (
             <div className="cd" key={k}>
-              <b>Client {i + 1}</b>
               <div className="pair">
-                <Ph src={`/images/results/result-${p2(i * 2 + 1)}.jpg`} label="Before" />
-                <Ph src={`/images/results/result-${p2(i * 2 + 2)}.jpg`} label="After" />
+                <Ph src={`/images/results/result-${p2(i * 2 + 1)}.jpg`} label="Photo" />
+                <Ph src={`/images/results/result-${p2(i * 2 + 2)}.jpg`} label="Photo" />
               </div>
             </div>
           );
@@ -124,7 +123,7 @@ function Results() {
   );
 }
 
-function Messages() {
+function Messages({ n = MESSAGE_COUNT }: { n?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const hold = useRef(false);
   const drag = useRef({ x: 0, s: 0, on: false });
@@ -161,7 +160,7 @@ function Messages() {
       onMouseUp={() => (drag.current.on = false)}
     >
       {[0, 1].flatMap((r) =>
-        Array.from({ length: MESSAGE_COUNT }, (_, i) => (
+        Array.from({ length: n }, (_, i) => (
           <div className="mi" key={`${r}-${i}`}>
             <span>Message</span>
             <img src={`/images/messages/message-${p2(i + 1)}.jpg`} alt="" draggable={false}
@@ -175,8 +174,8 @@ function Messages() {
   );
 }
 
-function Deck() {
-  const n = SIDE_PHOTOS;
+function Deck({ count = SIDE_PHOTOS }: { count?: number }) {
+  const n = count;
   const [i, setI] = useState(0);
   const [dx, setDx] = useState(0);
   const start = useRef<number | null>(null);
@@ -221,7 +220,9 @@ function Body({ a }: { a: string[] }) {
   return <div className="fb">{out}</div>;
 }
 
-export default function Landing({ version = 1, scaled = false }: { version?: 1 | 2; scaled?: boolean }) {
+export type PhotoCounts = { results: number; messages: number; side: number };
+
+export default function Landing({ version = 1, scaled = false, counts }: { version?: 1 | 2; scaled?: boolean; counts?: PhotoCounts }) {
   const [hm, setHm] = useState<number>(HERO_MOBILE);
   const [hf, setHf] = useState<number>(HERO_FIT);
   const steps = version === 2 ? [STEP1_V2, ...STEPS.slice(1)] : STEPS;
@@ -313,8 +314,8 @@ export default function Landing({ version = 1, scaled = false }: { version?: 1 |
         <p className="tag">PROOF IN RESULTS</p>
         <h2>Client Transformations</h2>
         <p className="sub">Real lives. Real transformations. Real impact.</p>
-        <Results />
-        <Messages />
+        <Results n={counts?.results} />
+        <Messages n={counts?.messages} />
       </div></section>
 
       {/* CHAPTER 3: WHAT YOU GET */}
@@ -406,7 +407,7 @@ export default function Landing({ version = 1, scaled = false }: { version?: 1 |
         <p className="tag">DISCLAIMER</p>
         <h2>Side-effects of<br className="mbr" /> EGOHLIFT COACHING<br />may include</h2>
         <div className="dis">
-          <Deck />
+          <Deck count={counts?.side} />
           <ul>{SIDE_EFFECTS.map((s) => <li key={s}>{s}</li>)}</ul>
         </div>
         <h2 className="mt2" id="faq">You’ve got questions?<br />I’ve got answers</h2>
