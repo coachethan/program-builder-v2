@@ -221,7 +221,7 @@ function Body({ a }: { a: string[] }) {
   return <div className="fb">{out}</div>;
 }
 
-export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
+export default function Landing({ version = 1, scaled = false }: { version?: 1 | 2; scaled?: boolean }) {
   const [hm, setHm] = useState<number>(HERO_MOBILE);
   const [hf, setHf] = useState<number>(HERO_FIT);
   const steps = version === 2 ? [STEP1_V2, ...STEPS.slice(1)] : STEPS;
@@ -277,7 +277,7 @@ export default function Landing({ version = 1 }: { version?: 1 | 2 }) {
       </header>
 
       {/* CHAPTER 1: HERO */}
-      <section id="ch1" className={"hero hm" + hm + " hf" + hf}>
+      <section id="ch1" className={"hero hm" + hm + " hf" + hf + (scaled ? " hs" : "")}>
         <div className="herobg" aria-hidden="true"><div className="stage"><i className="hb1" /><i className="hb2" /><i className="hb3" /></div></div>
         <div className="in">
         <h1><span className="l1">Build and live the</span><br /><span className="l2 g">best version of you</span></h1>

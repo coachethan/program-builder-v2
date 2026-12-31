@@ -269,3 +269,11 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .cap{text-wrap:balance}
 .dbr{display:none}@media(min-width:900px){.dbr{display:inline}}
 .video video{width:100%;height:100%;object-fit:cover;background:#000;display:block}
+
+/* "scaled" laptop hero (egohlift.com/landing/scaled): the three photos always fill the whole width, whatever the screen size */
+@media(min-width:820px){
+  .hero.hs .herobg .stage{left:0;width:100%;margin-left:0;-webkit-mask-image:none;mask-image:none}
+  .hero.hs .hb1{background-size:cover;background-position:50% 58%}
+  .hero.hs .hb2{background-size:cover;background-position:50% 78%}
+  .hero.hs .hb3{background-size:cover;background-position:50% 43%}
+}
