@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function ThanksPage() {
   return (
-    <main className="pg">
+    <main className="pg th">
       <div className="ty">
         <div className="cakebox">
           <img src="/images/free/cake.jpg" alt="" />

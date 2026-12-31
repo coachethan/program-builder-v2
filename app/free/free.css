@@ -2,6 +2,7 @@
 .fp *{box-sizing:border-box}
 .fp .pg{width:100%;padding:26px 18px 36px;display:flex;flex-direction:column;align-items:center}
 .fp a.lg{display:block}
+.fp .pg.th{min-height:100svh;justify-content:center;padding-top:36px;padding-bottom:36px}
 .fp .logo{height:42px;width:auto;display:block;margin:0 auto}
 .fp .pg>a.lg:first-child .logo{margin:0 auto 64px}
 .fp .pg>.ty+a.lg .logo{margin:34px auto 0}
