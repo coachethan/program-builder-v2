@@ -240,12 +240,14 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .herobg .hb1,.herobg .hb3{display:none}
 .herobg .hb2{left:0;right:0;background-image:url(/images/hero/c3.jpg);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 90%);mask-image:linear-gradient(180deg,#000 60%,transparent 90%)}
 @media(min-width:820px){
-  /* fixed 1280px stage, centred: the photos never stretch on big screens; the edges fade into the page colour */
-  .herobg .stage{left:50%;width:1280px;margin-left:-640px;display:grid;grid-template-columns:repeat(3,1fr);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  /* the photo stage is 1500px wide and centred. On screens narrower than 1500px everything shrinks together (so the stage always fits the screen exactly).
+     The soft edge fade starts at the right edge of the coach's foot (right photo) and mirrors on the left. */
+  .herobg .stage{left:50%;width:min(1500px,100vw);transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 min(88px,5.867vw),#000 calc(100% - min(88px,5.867vw)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 min(88px,5.867vw),#000 calc(100% - min(88px,5.867vw)),transparent 100%)}
   .herobg i{position:relative;top:auto;bottom:auto;height:100%;left:auto;right:auto;width:auto;display:block}
-  .herobg .hb1{display:block;background-image:url(/images/hero/left.jpg);background-size:830px auto;background-position:-161px -373px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%)}
-  .herobg .hb2{display:block;background-image:url(/images/hero/c4.jpg);background-size:900px auto;background-position:-140px -542px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
-  .herobg .hb3{display:block;background-image:url(/images/hero/c3.jpg);background-size:740px auto;background-position:-217px -246px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%)}
+  .herobg .hb1{display:block;background-image:url(/images/hero/left.jpg);background-size:min(830px,55.333vw) auto;background-position:min(-51px,calc(20.6vw - 360px)) max(-373px,calc(490px - 57.53vw));-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 17.9%,#000 35.5%,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 17.9%,#000 35.5%,#000 72%,transparent 100%)}
+  /* centre photo: both pairs of eyes sit in the gap between "Build and live the" and "best version of you"; the hands stay above the video */
+  .herobg .hb2{display:block;background-image:url(/images/hero/c4.jpg);background-size:min(900px,60vw) auto;background-position:max(-103px,-6.867vw) max(-539px,calc(131px - 44.67vw));-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
+  .herobg .hb3{display:block;background-image:url(/images/hero/c3.jpg);background-size:min(740px,49.333vw) auto;background-position:max(-254px,-16.933vw) max(-246px,calc(890px - 75.73vw));-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 64%,transparent 82.1%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 64%,transparent 82.1%)}
 }
 /* phone: photo 3, zoomed so the singlet person is cut off, eyes between the title and the subtext */
 @media(max-width:819px){
