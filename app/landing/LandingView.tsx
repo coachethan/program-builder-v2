@@ -66,9 +66,10 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
     const v = ref.current;
     if (!v) return;
     soundOn.current = true;
+    v.pause();            // stop first, so no old audio leaks out when we unmute
+    v.currentTime = 0;    // jump to the start while silent and paused
     v.loop = false;
     v.muted = false;
-    v.currentTime = 0;
     v.controls = true;
     setSound(true);
     v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
