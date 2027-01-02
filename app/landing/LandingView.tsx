@@ -75,7 +75,7 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
   };
   return (
     <>
-      <video ref={ref} src={src} poster={poster} muted loop autoPlay playsInline preload="auto" controlsList="nofullscreen" />
+      <video ref={ref} src={src} poster={poster} muted loop autoPlay playsInline preload="auto" />
       {!sound && (
         <button type="button" className="vtap" onClick={start} aria-label="Play video with sound">
           <span className="vpill">
@@ -179,7 +179,7 @@ function Messages({ n = MESSAGE_COUNT }: { n?: number }) {
       last = t;
       const half = el.scrollWidth / 2;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft;
-      if (!hold.current) pos += dt * 0.0552;
+      if (!hold.current) pos += dt * 0.07;
       let wrapped = false;
       if (half > el.clientWidth) {
         if (pos >= half) { pos -= half; wrapped = true; }
