@@ -307,3 +307,6 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .coach .sub.bal{text-wrap:balance}
 .coach .dbr{display:none}
 @media(min-width:820px){.coach .dbr{display:inline}}
+.dbr3{display:none}
+@media(min-width:820px){.dbr3{display:inline}}
+.close::before{pointer-events:none}
