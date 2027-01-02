@@ -67,12 +67,21 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
     if (!v) return;
     soundOn.current = true;
     v.pause();            // stop first, so no old audio leaks out when we unmute
-    v.currentTime = 0;    // jump to the start while silent and paused
     v.loop = false;
-    v.muted = false;
+    v.muted = false;      // done inside the tap, so the browser allows sound
     v.controls = true;
     setSound(true);
-    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    let fired = false;
+    const go = () => {
+      if (fired) return;
+      fired = true;
+      v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    };
+    // wait until the picture at 0:00 is really loaded, so sound and picture start together
+    const ready = () => { if (v.readyState >= 3) go(); else v.addEventListener("canplay", go, { once: true }); };
+    setTimeout(go, 3000); // safety net
+    if (v.currentTime === 0) ready();
+    else { v.addEventListener("seeked", ready, { once: true }); v.currentTime = 0; }
   };
   return (
     <>
