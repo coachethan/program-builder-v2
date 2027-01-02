@@ -69,7 +69,6 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
     v.pause();            // stop first, so no old audio leaks out when we unmute
     v.loop = false;
     v.muted = false;      // done inside the tap, so the browser allows sound
-    v.controls = true;
     setSound(true);
     let fired = false;
     const go = () => {
@@ -85,7 +84,7 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
   };
   return (
     <>
-      <video ref={ref} src={src} poster={poster} muted loop autoPlay playsInline preload="auto" />
+      <video ref={ref} src={src} poster={poster} muted loop autoPlay playsInline preload="auto" onClick={() => { const v = ref.current; if (v && soundOn.current && !v.controls) v.controls = true; }} />
       {!sound && (
         <button type="button" className="vtap" onClick={start} aria-label="Play video with sound">
           <span className="vpill">
