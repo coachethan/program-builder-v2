@@ -469,7 +469,7 @@ export default function Landing({ version = 1, scaled = false, counts }: { versi
             <div className="bc"><Ph src="/images/coach/before.jpg" label="before" /></div>
             <div className="bc"><Ph src="/images/coach/after.jpg" label="after" /></div>
           </div>
-          <p className="sub bal">You see the end transformation, but not the BS along the way.<br className="dbr" /> I’ve lived through the mass gainers, the <span className="nw">no-carbs</span>, the 2hr <span className="nw">sessions&nbsp;—&nbsp;so</span> now you don’t have to. I help uncomplicate fitness, cut out the nonsense, and get you in shape. Simply.</p>
+          <p className="sub bal">You see the end transformation, but not the BS along the way.<br className="dbr" /> I’ve lived through the mass gainers, the <span className="nw">no-carbs</span>, the 2hr <span className="nw">sessions&nbsp;—&nbsp;so</span> now you don’t have to.<br className="dbr" /> I help uncomplicate fitness, cut out the nonsense, and get you in shape. Simply.</p>
         </div>}
         <h2 className="mt2" id="faq">You’ve got questions?<br />I’ve got answers</h2>
         <div className="fq">
