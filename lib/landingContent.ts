@@ -5,8 +5,8 @@ export const LINKS = {
   builder: "/free", // free program builder sign-up page
   instagram: "https://www.instagram.com/_imethan/",
   tiktok: "https://www.tiktok.com/@coach_ethan_",
-  video: "", // intro video: a Cloudflare Stream / YouTube embed link, or a direct .mp4 link
-  videoPoster: "", // optional: link to a still picture shown before the video plays (only used for .mp4 links)
+  video: "https://video.egohlift.com/hero.mp4", // intro video: a Cloudflare Stream / YouTube embed link, or a direct .mp4 link
+  videoPoster: "https://video.egohlift.com/hero-poster.jpg", // optional: link to a still picture shown before the video plays (only used for .mp4 links)
   stripe: "", // Stripe payment link for 1:1 coaching
   program: "", // Stripe payment link for the $75 Custom Program Template
   team: "", // Stripe payment page for Online Training Teams (3, 4 or 5 day split)

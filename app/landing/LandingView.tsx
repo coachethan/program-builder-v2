@@ -45,6 +45,49 @@ const Ph = ({ src, label }: { src: string; label: string }) => (
   <div className="ph"><span>{label}</span><img src={src} alt="" loading="lazy" draggable={false} onError={(e) => (e.currentTarget.style.display = "none")} /></div>
 );
 
+/* Hero video: starts muted on its own (plays only while on screen); a tap restarts it from the beginning with sound. */
+function HeroVideo({ src, poster }: { src: string; poster?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const soundOn = useRef(false);
+  const [sound, setSound] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (soundOn.current) return;
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.35 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  const start = () => {
+    const v = ref.current;
+    if (!v) return;
+    soundOn.current = true;
+    v.loop = false;
+    v.muted = false;
+    v.currentTime = 0;
+    v.controls = true;
+    setSound(true);
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  };
+  return (
+    <>
+      <video ref={ref} src={src} poster={poster} muted loop autoPlay playsInline preload="auto" controlsList="nofullscreen" />
+      {!sound && (
+        <button type="button" className="vtap" onClick={start} aria-label="Play video with sound">
+          <span className="vpill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M22 9l-6 6M16 9l6 6" /></svg>
+            Tap for sound
+          </span>
+        </button>
+      )}
+    </>
+  );
+}
+
 function Results({ n = RESULT_CLIENTS }: { n?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [a, setA] = useState(0);
@@ -136,7 +179,7 @@ function Messages({ n = MESSAGE_COUNT }: { n?: number }) {
       last = t;
       const half = el.scrollWidth / 2;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft;
-      if (!hold.current) pos += dt * 0.046;
+      if (!hold.current) pos += dt * 0.0552;
       let wrapped = false;
       if (half > el.clientWidth) {
         if (pos >= half) { pos -= half; wrapped = true; }
@@ -291,7 +334,7 @@ export default function Landing({ version = 1, scaled = false, counts }: { versi
         <div className="video">
           {LINKS.video
             ? (/\.(mp4|webm|mov)(\?.*)?$/i.test(LINKS.video)
-              ? <video src={LINKS.video} controls playsInline preload="metadata" poster={LINKS.videoPoster || undefined} />
+              ? <HeroVideo src={LINKS.video} poster={LINKS.videoPoster || undefined} />
               : <iframe src={LINKS.video} title="Intro video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />)
             : <i className="play" />}
         </div>
