@@ -19,8 +19,19 @@ function highest(dir: string, prefix: string, fallback: number): number {
   }
 }
 
+// The "Who is Ethan" section only shows once both public/images/coach/before.jpg and after.jpg exist.
+function hasCoachPhotos(): boolean {
+  try {
+    const dir = path.join(process.cwd(), "public", "images", "coach");
+    return fs.existsSync(path.join(dir, "before.jpg")) && fs.existsSync(path.join(dir, "after.jpg"));
+  } catch {
+    return false;
+  }
+}
+
 export function getCounts() {
   return {
+    coach: hasCoachPhotos(),
     results: Math.max(1, Math.ceil(highest("results", "result", RESULT_CLIENTS * 2) / 2)),
     messages: highest("messages", "message", MESSAGE_COUNT),
     side: highest("side", "side", SIDE_PHOTOS),

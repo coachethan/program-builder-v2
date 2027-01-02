@@ -300,3 +300,10 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .vtap:hover .vpill{background:rgba(16,185,129,.95)}
 @media(max-width:819px){.vpill{padding:15px 25px;font-size:21px;gap:12px}.vpill svg{width:27px;height:27px}}
 .video video:fullscreen{object-fit:contain}.video video:-webkit-full-screen{object-fit:contain}
+.coach{margin-top:56px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:24px auto 0}
+.bc{position:relative}
+.coach .sub{max-width:640px;margin-top:22px!important}
+.coach .sub.bal{text-wrap:balance}
+.coach .dbr{display:none}
+@media(min-width:820px){.coach .dbr{display:inline}}

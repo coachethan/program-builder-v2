@@ -272,7 +272,7 @@ function Body({ a }: { a: string[] }) {
   return <div className="fb">{out}</div>;
 }
 
-export type PhotoCounts = { results: number; messages: number; side: number };
+export type PhotoCounts = { results: number; messages: number; side: number; coach?: boolean };
 
 export default function Landing({ version = 1, scaled = false, counts }: { version?: 1 | 2; scaled?: boolean; counts?: PhotoCounts }) {
   const [hm, setHm] = useState<number>(HERO_MOBILE);
@@ -374,7 +374,7 @@ export default function Landing({ version = 1, scaled = false, counts }: { versi
       <section id="ch3"><div className="in">
         <p className="tag">WHAT YOU GET</p>
         <h2>Everything you need to transform</h2>
-        <p className="sub bal">From a coach who’s lived through the BS (so you don’t have to) No extreme diets, crazy bulks, or program-hopping. Just easy, life-long <span className="nw">habits&nbsp;—&nbsp;training/meals</span> you look forward to, structure that fits your life, your schedule. Get in shape, simply.</p>
+        <p className="sub bal">Training you look forward to. Meals you enjoy. No extreme diets, crazy bulks, or <span className="nw">program-hopping&nbsp;—&nbsp;just</span> structure that fits your life, your schedule. Life-long habits, long term results.</p>
         <div className="grid g3">
           {FEATURES.map((f) => (
             <div className="cx" key={f.t}>
@@ -462,6 +462,15 @@ export default function Landing({ version = 1, scaled = false, counts }: { versi
           <Deck count={counts?.side} />
           <ul>{SIDE_EFFECTS.map((s) => <li key={s}>{s}</li>)}</ul>
         </div>
+        {counts?.coach !== false && <div className="coach">
+          <p className="tag">MEET YOUR COACH</p>
+          <h2>Who is Ethan</h2>
+          <div className="ba">
+            <div className="bc"><Ph src="/images/coach/before.jpg" label="before" /></div>
+            <div className="bc"><Ph src="/images/coach/after.jpg" label="after" /></div>
+          </div>
+          <p className="sub bal">You see the end transformation, but not the BS along the way.<br className="dbr" /> I’ve lived through the mass gainers, the <span className="nw">no-carbs</span>, the 2hr <span className="nw">sessions&nbsp;—&nbsp;so</span> now you don’t have to. I help uncomplicate fitness, cut out the nonsense, and get you in shape. Simply.</p>
+        </div>}
         <h2 className="mt2" id="faq">You’ve got questions?<br />I’ve got answers</h2>
         <div className="fq">
           {faqs.map((f, i) => (
