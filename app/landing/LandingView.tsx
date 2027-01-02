@@ -374,7 +374,7 @@ export default function Landing({ version = 1, scaled = false, counts }: { versi
       <section id="ch3"><div className="in">
         <p className="tag">WHAT YOU GET</p>
         <h2>Everything you need to transform</h2>
-        <p className="sub bal">Training you look forward to. Meals you enjoy. No extreme<br className="dbr3" /> diets, crazy bulks, or <span className="nw">program-hopping&nbsp;—&nbsp;just</span> structure that<br className="dbr3" /> fits your life, your schedule. Life-long habits, long term results.</p>
+        <p className="sub bal">Training you look forward to. Meals you<br className="mbr5" /> enjoy. No extreme<br className="dbr3" /> diets, crazy bulks,<br className="mbr5" /> or <span className="nw">program-hopping&nbsp;—&nbsp;just</span> structure<br className="mbr5" /> that<br className="dbr3" /> fits your life, your schedule.<br className="mbr5" /> Life-long habits, long term results.</p>
         <div className="grid g3">
           {FEATURES.map((f) => (
             <div className="cx" key={f.t}>
